@@ -12,13 +12,17 @@
       "title": "Me retrouver",
       "intro": [
         "Avec les Software Crafters Lyon, une association, nous organisons plusieurs sessions par mois pour se retrouver et pratiquer, et des évènements de plus grande ampleur comme le Global Day of Code Retreat et Lyon Craft.",
-        "Retrouvez-moi lors de ces rassemblements de la communauté Craft, à Lyon et parfois plus loin.",
-        "Envie de faire découvrir le craft à votre équipe, avec un talk, un BBL ou un atelier ? Parlons-en sur [LinkedIn](https://www.linkedin.com/in/jeremy-sorant/)."
+        "Retrouvez-moi lors de ces rassemblements de la communauté Craft, à Lyon et parfois plus loin."
       ],
       "links": [
         {"label": "Software Crafters Lyon sur Meetup", "url": "https://www.meetup.com/fr-FR/software-craftsmanship-lyon/"},
         {"label": "Software Crafters Lyon sur Guild", "url": "https://guild.host/software-crafters-lyon"}
       ]
+    },
+    "contact": {
+      "title": "Besoin d'accompagnement ?",
+      "intro": ["Je fais découvrir le craft aux équipes, avec un talk, un BBL ou un atelier."],
+      "button": {"label": "Parlons-en sur LinkedIn", "url": "https://www.linkedin.com/in/jeremy-sorant/"}
     }
   },
   "comics": {
