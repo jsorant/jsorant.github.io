@@ -190,12 +190,12 @@ class Site:
 </div>
 </header>
 <main>
-<ul class="sections">{sections}</ul>
+<ul class="sections">{sections}</ul>{contact}
 <section class="community">
 <h2>{esc(community['title'])}</h2>
 {''.join(f'<p>{rich(paragraph)}</p>' for paragraph in community['intro'])}
 <ul class="links">{community_links}</ul>
-</section>{contact}
+</section>
 </main>"""
         self.write("/", "fr", self.config["name"], plain(home["intro"][0]), body, data=self.person())
 

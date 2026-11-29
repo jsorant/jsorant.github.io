@@ -1,11 +1,11 @@
 {
   "name": "Jérémy Sorant",
   "base_url": "https://jsorant.github.io",
-  "tagline": "Jérémy Sorant, ingénieur logiciel sénior chez SHODO LYON",
+  "tagline": "Jérémy Sorant, développeur chez SHODO LYON",
   "home": {
-    "title": "Bonjour, je suis Jérémy",
+    "title": "Coder mieux, ensemble",
     "intro": [
-      "Ingénieur logiciel sénior chez [SHODO LYON](https://shodo.io/) et co-organisateur des Software Crafters Lyon.",
+      "Développeur chez [SHODO LYON](https://shodo.io/), j'accompagne les organisations dans leur transition vers le craft, avec des formations, des talks et des ateliers. Je co-organise aussi les Software Crafters Lyon.",
       "Je rassemble ici mon travail de vulgarisation autour du craft, de ses pratiques et de ses outils."
     ],
     "community": {
@@ -21,7 +21,7 @@
     },
     "contact": {
       "title": "Besoin d'accompagnement ?",
-      "intro": ["Je fais découvrir le craft aux équipes, avec un talk, un BBL ou un atelier."],
+      "intro": ["Je fais découvrir le craft aux équipes, avec une formation, un talk, un BBL ou un atelier."],
       "button": {"label": "Parlons-en sur LinkedIn", "url": "https://www.linkedin.com/in/jeremy-sorant/"}
     }
   },
