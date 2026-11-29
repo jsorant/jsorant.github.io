@@ -219,13 +219,13 @@ class Site:
         self.write(comic_url(comic, lang), lang, edition["title"], description, body, image=f"{files}og.jpg", theme=theme["color"])
 
     def list_page(self, name, page):
-        """Une section de listes : `groups` → `items` (`label`, et au choix `url`, `note`)."""
+        """Une section de listes : `groups` → `items` (`label`, et au choix `url`, `note`, où `[libellé](https://…)` fait un lien)."""
         groups = []
         for group in page["groups"]:
             items = []
             for item in group["items"]:
                 label = f'<a href="{esc(item["url"])}">{esc(item["label"])}</a>' if item.get("url") else esc(item["label"])
-                items.append(f"<li>{label}{f'<span>{esc(item["note"])}</span>' if item.get('note') else ''}</li>")
+                items.append(f"<li>{label}{f'<span>{rich(item["note"])}</span>' if item.get('note') else ''}</li>")
             heading = f"<h2>{esc(group['title'])}</h2>" if group.get("title") else ""
             groups.append(f'<section>{heading}<ul class="links">{"".join(items)}</ul></section>')
         body = f"""<header>
