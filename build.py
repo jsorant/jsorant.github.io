@@ -162,9 +162,11 @@ class Site:
     def comic_card(self, comic):
         edition = comic["editions"]["fr"]
         url = comic_url(comic)
+        # Une vignette légère si l'outil des BD en a produit une, sinon la planche 1.
+        cover = "cover.webp" if os.path.exists(f"{HERE}{url}fr/cover.webp") else "01.webp"
         langs = "".join(f' · <a href="{comic_url(comic, lang)}" hreflang="{lang}">{lang.upper()}</a>' for lang in comic["editions"] if lang != "fr")
         return f"""<li style="--theme: {THEME_BY_NAME[comic['theme']]['color']}">
-<a class="cover" href="{url}"><img src="{url}fr/01.webp" width="{edition['width']}" height="{edition['height']}" alt="" loading="lazy"></a>
+<a class="cover" href="{url}"><img src="{url}fr/{cover}" width="{edition['width']}" height="{edition['height']}" alt="" loading="lazy"></a>
 <h3><a href="{url}">{esc(edition['title'])}</a></h3>
 <p>{esc(comic['series'])} · {show_date(comic['published']).capitalize()} · {edition['pages']} planches{langs}</p>
 </li>"""

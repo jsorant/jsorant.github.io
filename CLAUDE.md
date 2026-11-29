@@ -20,7 +20,7 @@ Le site est public et en français. Tout ce qui est poussé sur `main` est mis e
 
 - `site.json` : le nom du site, le texte d'accueil, la présentation de la section BD et les liens : ceux qui ont une icône vont dans la navigation, les autres dans le pied de page.
 - `pages/<nom>.json` : une section faite de listes de liens (ateliers, talks, livres…), servie sur `/<nom>/`.
-- `comics/<thème>/<slug>/` : une BD, avec son `meta.json`, ses planches, son PDF et son aperçu de partage.
+- `comics/<thème>/<slug>/` : une BD, avec son `meta.json`, ses planches, son PDF et son aperçu de partage. Si l'édition française contient une `cover.webp` (une vignette de la planche 1, au même format), la page BD l'affiche à la place de la planche 1 en pleine taille.
 - `static/` : la feuille de style, la police, l'avatar, l'icône et l'aperçu de partage du site. Tout y est copié tel quel à la racine du site.
 - `build.py` : le générateur. Il ne dépend que de la bibliothèque standard de Python 3.
 - `.github/workflows/deploy.yml` : lance `build.py` et déploie à chaque push sur `main`.
