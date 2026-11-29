@@ -18,7 +18,7 @@ Le site est public et en français. Tout ce qui est poussé sur `main` est mis e
 
 ## Contenu du repo
 
-- `site.json` : le nom du site, le texte d'accueil, la présentation de la section BD et les liens du pied de page.
+- `site.json` : le nom du site, le texte d'accueil, la présentation de la section BD et les liens : ceux qui ont une icône vont dans la navigation, les autres dans le pied de page.
 - `pages/<nom>.json` : une section faite de listes de liens (ateliers, talks, livres…), servie sur `/<nom>/`.
 - `comics/<thème>/<slug>/` : une BD, avec son `meta.json`, ses planches, son PDF et son aperçu de partage.
 - `static/` : la feuille de style, la police, l'avatar, l'icône et l'aperçu de partage du site. Tout y est copié tel quel à la racine du site.

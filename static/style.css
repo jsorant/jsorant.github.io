@@ -9,7 +9,19 @@
   --muted: #6b7280;
   --line: #e5e7eb;
   --paper: #f6f5f2;
+  --card: #ffffff;
   --theme: #2f6db5;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ececec;
+    --muted: #9ca3af;
+    --line: #2f2f2f;
+    --paper: #161616;
+    --card: #1f1f1f;
+  }
 }
 
 * {
@@ -136,7 +148,7 @@ section {
   display: block;
   height: 100%;
   padding: 12px 16px;
-  background: white;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 10px;
   text-decoration: none;
@@ -292,7 +304,7 @@ header.reader {
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--ink);
-  color: white;
+  color: var(--paper);
   font-size: 16px;
   text-decoration: none;
 }
@@ -354,5 +366,9 @@ footer p {
 
   .hero img {
     width: 90px;
+  }
+
+  nav .brand {
+    flex-basis: 100%;
   }
 }
