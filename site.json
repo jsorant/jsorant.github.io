@@ -15,13 +15,14 @@
         "Retrouvez-moi lors de ces rassemblements de la communauté Craft, à Lyon et parfois plus loin."
       ],
       "links": [
-        {"label": "Calendrier et infos sur Meetup", "url": "https://www.meetup.com/fr-FR/software-craftsmanship-lyon/"},
+        {"label": "Software Crafters Lyon sur Meetup", "url": "https://www.meetup.com/fr-FR/software-craftsmanship-lyon/"},
         {"label": "Software Crafters Lyon sur Guild", "url": "https://guild.host/software-crafters-lyon"}
       ]
     }
   },
   "comics": {
     "title": "BD",
+    "summary": "Des mini-BD qui présentent des concepts du craft aux non-initiés.",
     "intro": "Avec ces mini-BD, j'essaie de présenter des concepts du craft pour les rendre accessibles aux non-initiés. Chacune se lit en ligne en quelques minutes, ou se télécharge en PDF."
   },
   "links": [

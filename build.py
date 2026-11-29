@@ -93,7 +93,7 @@ class Site:
         self.base = self.config["base_url"].rstrip("/")
         self.comics = [json.load(open(path, encoding="utf-8")) for path in sorted(glob.glob(f"{HERE}/comics/*/*/meta.json"))]
         self.pages = {os.path.splitext(os.path.basename(path))[0]: json.load(open(path, encoding="utf-8")) for path in sorted(glob.glob(f"{HERE}/pages/*.json"))}
-        self.sections = [{"url": "/comics/", "title": self.config["comics"]["title"], "intro": self.config["comics"]["intro"]}]
+        self.sections = [{"url": "/comics/", "title": self.config["comics"]["title"], "intro": self.config["comics"].get("summary", self.config["comics"]["intro"])}]
         self.sections += [{"url": f"/{name}/", "title": page["title"], "intro": page["intro"]} for name, page in self.pages.items()]
         self.urls = []
 
