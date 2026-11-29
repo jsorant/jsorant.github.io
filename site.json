@@ -15,6 +15,7 @@
   },
   "links": [
     {"label": "LinkedIn", "url": "https://www.linkedin.com/in/jeremy-sorant/"},
-    {"label": "GitHub", "url": "https://github.com/jsorant"}
+    {"label": "GitHub", "url": "https://github.com/jsorant"},
+    {"label": "Software Crafters Lyon", "url": "https://www.meetup.com/fr-FR/software-craftsmanship-lyon/"}
   ]
 }

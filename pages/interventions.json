@@ -1,0 +1,20 @@
+{
+  "title": "Talks et ateliers",
+  "intro": "Les talks que je donne et les ateliers que j'anime.",
+  "groups": [
+    {
+      "title": "Talks",
+      "items": [
+        {"label": "Initiation à la cryptographie"},
+        {"label": "Initiation au Craft"},
+        {"label": "J'écris des tests sans pleurer maintenant", "url": "https://github.com/jsorant/talk-j-ecris-des-tests-sans-pleurer-maintenant"}
+      ]
+    },
+    {
+      "title": "Ateliers",
+      "items": [
+        {"label": "Reprendre la main sur mon backend Node", "url": "https://github.com/jsorant/kata-refacto-backend-node", "note": "Testing et refactoring"}
+      ]
+    }
+  ]
+}

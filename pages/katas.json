@@ -1,0 +1,21 @@
+{
+  "title": "Katas",
+  "intro": "Des catalogues de katas et des projets prêts à l'emploi pour s'entraîner.",
+  "groups": [
+    {
+      "title": "Catalogues",
+      "items": [
+        {"label": "Coding Dojo", "url": "https://codingdojo.org/kata/"},
+        {"label": "Kata-Log", "url": "https://kata-log.rocks/"}
+      ]
+    },
+    {
+      "title": "Boilerplates",
+      "items": [
+        {"label": "JS/TS", "url": "https://github.com/jsorant/boilerplate-kata-node-ts", "note": "Vitest et Cucumber"},
+        {"label": "Java", "url": "https://github.com/jsorant/boilerplate-kata-java"},
+        {"label": "C++", "url": "https://github.com/jsorant/boilerplate-kata-cpp"}
+      ]
+    }
+  ]
+}
