@@ -19,6 +19,8 @@ import os
 import re
 import shutil
 import sys
+from datetime import datetime, timezone
+from email.utils import format_datetime
 from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,6 +42,7 @@ LABELS = {
     "fr": {"download": "Télécharger le PDF", "all": "Toutes les BD", "published": "Publiée en", "revised": "révisée en", "page": "Planche", "pages": "planches", "next": "BD suivante : "},
     "en": {"download": "Download the PDF", "all": "All comics", "published": "Published in", "revised": "revised in", "page": "Page", "pages": "pages", "next": "Next comic: "},
 }
+FEED_TITLE = "Les BD de Jérémy Sorant"
 OTHER_LANGUAGE = {"fr": "Lire en français", "en": "Read in English"}
 ICONS = {
     "github": "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
@@ -102,8 +105,18 @@ class Site:
         self.sections += [{"url": f"/{name}/", "title": page["title"], "intro": page["intro"]} for name, page in self.pages.items()]
         self.urls = []
 
-    def write(self, url, lang, title, description, body, image="/og.jpg", theme=None):
-        """Écrit une page du site à l'adresse `url` (« /comics/ » → comics/index.html)."""
+    def person(self):
+        """L'auteur du site, pour les données structurées."""
+        same_as = [link["url"] for link in self.config["links"] if link.get("icon")]
+        return {"@type": "Person", "name": self.config["name"], "url": f"{self.base}/", "image": f"{self.base}/avatar.webp", "sameAs": same_as}
+
+    def write(self, url, lang, title, description, body, image="/og.jpg", theme=None, data=None):
+        """Écrit une page du site à l'adresse `url` (« /comics/ » → comics/index.html).
+
+        `data` : les données structurées (schema.org) de la page, pour les moteurs de recherche."""
+        structured = ""
+        if data:
+            structured = f'\n<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False).replace("</", "<\\/")}</script>'
         nav = "".join(f'<a href="{s["url"]}"{" aria-current=\"page\"" if url.startswith(s["url"]) else ""}>{esc(s["title"])}</a>' for s in self.sections)
         icons = "".join(
             f'<a class="icon" href="{esc(link["url"])}" aria-label="{esc(link["label"])}" title="{esc(link["label"])}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="{ICONS[link["icon"]]}"/></svg></a>'
@@ -128,11 +141,12 @@ class Site:
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="{esc(FEED_TITLE)}" href="/comics/feed.xml">{structured}
 </head>
 <body{f' style="--theme: {theme}"' if theme else ''}>
 <nav><span class="brand"><a class="name" href="/">{esc(self.config['name'])}</a>{icons}</span>{nav}</nav>
 {body}
-<footer><p>{esc(self.config['tagline'])}{links}</p></footer>
+<footer><p>{esc(self.config['tagline'])}{links} · <a href="/comics/feed.xml">Flux RSS des BD</a></p></footer>
 </body>
 </html>
 """
@@ -150,12 +164,16 @@ class Site:
         return f"""<li style="--theme: {THEME_BY_NAME[comic['theme']]['color']}">
 <a class="cover" href="{url}"><img src="{url}fr/01.webp" width="{edition['width']}" height="{edition['height']}" alt="" loading="lazy"></a>
 <h3><a href="{url}">{esc(edition['title'])}</a></h3>
-<p>{esc(comic['series'])} · {show_date(comic['published']).capitalize()}{langs}</p>
+<p>{esc(comic['series'])} · {show_date(comic['published']).capitalize()} · {edition['pages']} planches{langs}</p>
 </li>"""
+
+    def tiles(self):
+        """Les tuiles des sections, sur l'accueil et la page 404."""
+        return "".join(f'<li><a href="{s["url"]}"><strong>{esc(s["title"])}</strong><span>{esc(s["intro"])}</span></a></li>' for s in self.sections)
 
     def home(self):
         home = self.config["home"]
-        sections = "".join(f'<li><a href="{s["url"]}"><strong>{esc(s["title"])}</strong><span>{esc(s["intro"])}</span></a></li>' for s in self.sections)
+        sections = self.tiles()
         community = home["community"]
         community_links = "".join(f'<li><a href="{esc(link["url"])}">{esc(link["label"])}</a></li>' for link in community["links"])
         body = f"""<header class="hero">
@@ -173,7 +191,7 @@ class Site:
 <ul class="links">{community_links}</ul>
 </section>
 </main>"""
-        self.write("/", "fr", self.config["name"], plain(home["intro"][0]), body)
+        self.write("/", "fr", self.config["name"], plain(home["intro"][0]), body, data=self.person())
 
     def comics_index(self):
         section = self.config["comics"]
@@ -221,7 +239,7 @@ class Site:
         body = f"""<header class="reader">
 <a class="back" href="/comics/">← {labels['all']}</a>
 <h1>{esc(edition['title'])}</h1>
-<p class="facts"><span>{esc(theme['name'])}</span> · {esc(comic['series'])} · {dates}</p>
+<p class="facts"><span>{esc(theme['name'])}</span> · {esc(comic['series'])} · {dates} · {edition['pages']} {labels['pages']}</p>
 <p class="actions">{download}{others}</p>
 </header>
 <main class="planches">
@@ -229,7 +247,17 @@ class Site:
 </main>
 <p class="actions end">{end}<a class="button quiet" href="/comics/">{labels['all']}</a></p>"""
         description = f"{comic['series']} · {theme['name']} · {edition['pages']} {labels['pages']}"
-        self.write(comic_url(comic, lang), lang, edition["title"], description, body, image=f"{files}og.jpg", theme=theme["color"])
+        year, month = month_year(comic["published"])
+        data = {
+            "@type": "ComicStory",
+            "name": edition["title"],
+            "url": f"{self.base}{comic_url(comic, lang)}",
+            "inLanguage": lang,
+            "datePublished": f"{year}-{month:02d}",
+            "image": f"{self.base}{files}og.jpg",
+            "author": self.person(),
+        }
+        self.write(comic_url(comic, lang), lang, edition["title"], description, body, image=f"{files}og.jpg", theme=theme["color"], data=data)
 
     def list_page(self, name, page):
         """Une section de listes : `groups` → `items` (`label`, et au choix `url`, `note`, où `[libellé](https://…)` fait un lien)."""
@@ -250,6 +278,32 @@ class Site:
 </main>"""
         self.write(f"/{name}/", "fr", page["title"], page["intro"], body)
 
+    def feed(self):
+        """Le flux RSS des BD, de la plus récente à la plus ancienne."""
+        items = []
+        for comic in sorted(self.comics, key=reading_order, reverse=True):
+            edition, url = comic["editions"]["fr"], f"{self.base}{comic_url(comic)}"
+            year, month = month_year(comic["published"])
+            items.append(f"""<item>
+<title>{esc(edition['title'])}</title>
+<link>{url}</link>
+<guid>{url}</guid>
+<pubDate>{format_datetime(datetime(year, month, 1, tzinfo=timezone.utc))}</pubDate>
+<description>{esc(f"{comic['series']} · {comic['theme']} · {edition['pages']} planches")}</description>
+</item>""")
+        with open(f"{self.out}/comics/feed.xml", "w", encoding="utf-8") as out:
+            out.write(f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>{esc(FEED_TITLE)}</title>
+<link>{self.base}/comics/</link>
+<description>{esc(self.config['comics']['intro'])}</description>
+<language>fr</language>
+{chr(10).join(items)}
+</channel>
+</rss>
+""")
+
     def build(self):
         shutil.rmtree(self.out, ignore_errors=True)
         shutil.copytree(f"{HERE}/static", self.out)
@@ -263,7 +317,15 @@ class Site:
                 self.comic(comic, lang)
         for name, page in self.pages.items():
             self.list_page(name, page)
-        self.write("/404.html", "fr", "Page introuvable", "Page introuvable.", '<header><h1>Page introuvable</h1><p><a href="/">← Retour à l\'accueil</a></p></header>')
+        self.feed()
+        not_found = f"""<header>
+<h1>Page introuvable</h1>
+<p>Cette page n'existe pas ou plus. Voici les sections du site, et <a href="/">l'accueil</a>.</p>
+</header>
+<main>
+<ul class="sections">{self.tiles()}</ul>
+</main>"""
+        self.write("/404.html", "fr", "Page introuvable", "Page introuvable.", not_found)
         with open(f"{self.out}/sitemap.xml", "w", encoding="utf-8") as out:
             out.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
             out.writelines(f"<url><loc>{self.base}{url}</loc></url>\n" for url in self.urls)
