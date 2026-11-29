@@ -1,0 +1,98 @@
+# CLAUDE.md — jsorant.github.io
+
+Le site personnel de Jérémy Sorant, servi sur <https://jsorant.github.io/> par GitHub Pages. Un site statique, sans framework : `build.py` écrit les pages HTML à partir des fichiers de ce repo.
+
+Le site est public et en français. Tout ce qui est poussé sur `main` est mis en ligne dans la minute.
+
+## Git
+
+- **Tous les commits se font en tant que `jsorant@gmail.com`**, jamais avec le compte d'un client. Vérifier `git config user.email` avant le premier commit d'un clone, et `git config commit.gpgsign false`.
+- Le credential helper HTTPS authentifie par défaut un autre compte, qui n'a pas le droit de pousser ici. Pour tout `git push` ou appel `gh`, basculer sur `jsorant` puis revenir :
+  ```bash
+  gh auth switch --user jsorant
+  git push
+  gh auth switch --user jeremysorant-agicap
+  ```
+- **Un push sur `main` déploie.** Ne pousser que lorsque l'utilisateur a vu le résultat en local et l'a demandé. S'il préfère relire sur GitHub, ouvrir une PR prête à relire, jamais en draft.
+- Messages de commit en anglais, à l'impératif (`Add the workshops section`).
+
+## Contenu du repo
+
+- `site.json` : le nom du site, le texte d'accueil, la présentation de la section BD et les liens du pied de page.
+- `pages/<nom>.json` : une section faite de listes de liens (ateliers, talks, livres…), servie sur `/<nom>/`.
+- `comics/<thème>/<slug>/` : une BD, avec son `meta.json`, ses planches, son PDF et son aperçu de partage.
+- `static/` : la feuille de style, la police, l'avatar, l'icône et l'aperçu de partage du site. Tout y est copié tel quel à la racine du site.
+- `build.py` : le générateur. Il ne dépend que de la bibliothèque standard de Python 3.
+- `.github/workflows/deploy.yml` : lance `build.py` et déploie à chaque push sur `main`.
+- `_site/` (non versionné) : le site généré en local.
+
+## Ce qu'on ne fait pas
+
+- **Ne jamais modifier `comics/` à la main.** Chaque dossier de BD est produit par l'outil qui fabrique les BD, puis ajouté ici par une PR de publication. Pour corriger une BD (planche, titre, date), dire à l'utilisateur que la correction se fait à la source. `build.py` ne fait que lire ces dossiers.
+- **Ne jamais changer une adresse déjà en ligne** (`/comics/<thème>/<slug>/`, `/<section>/`) : les liens partagés casseraient. Renommer un fichier de `pages/` ou un slug change son adresse.
+- **Ne pas écrire de HTML à la main ni versionner `_site/`** : toute page vient de `build.py`.
+- **Pas de dépendance ni de framework** : `build.py` doit tourner avec le seul `python3` de l'Action. Les scripts chargés depuis un autre site (polices, statistiques, CDN) sont à éviter : la police est servie depuis `static/`.
+- **Aucune information privée** : le repo et le site sont publics. Pas de nom de client, pas de lien vers un repo privé.
+
+## Recettes
+
+### Modifier un texte
+
+Les textes de l'accueil et de la section BD sont dans `site.json`. Le titre et l'intro d'une section sont dans son `pages/<nom>.json`.
+
+### Ajouter une section de listes
+
+Créer `pages/<nom>.json`. `<nom>` fait l'adresse (`/<nom>/`) : en minuscules, sans accent ni espace. La section s'ajoute seule à la navigation et à l'accueil, dans l'ordre alphabétique des fichiers.
+
+```json
+{
+  "title": "Ateliers",
+  "intro": "Les ateliers que j'anime.",
+  "groups": [
+    {
+      "title": "Refactoring",
+      "items": [
+        {"label": "Reprendre la main sur mon backend Node", "url": "https://github.com/jsorant/kata-refacto-backend-node", "note": "Testing et refactoring"}
+      ]
+    }
+  ]
+}
+```
+
+Le `title` d'un groupe, ainsi que l'`url` et la `note` d'un élément, sont facultatifs. `title` et `intro` de la section sont obligatoires : l'intro sert aussi de description à l'accueil et dans les aperçus de partage.
+
+Ne pas inventer de contenu : les éléments viennent de l'utilisateur ou d'une source qu'il désigne. Une bonne part existe déjà dans le README du profil, [`jsorant/jsorant`](https://github.com/jsorant/jsorant) (talks, ateliers, katas, `Readings/`, `Videos/`).
+
+### Ajouter une autre forme de page
+
+Une section qui n'est pas une liste de liens (un texte long, une galerie, un agenda) demande une nouvelle méthode dans la classe `Site` de `build.py`, sur le modèle de `list_page`, appelée depuis `build()` et ajoutée à `self.sections` pour paraître dans la navigation. Toute page passe par `Site.write`, qui pose l'en-tête, la navigation, le pied de page et les balises de partage. Proposer la forme à l'utilisateur avant de l'écrire.
+
+### Retoucher le style
+
+Tout est dans `static/style.css`, sans préprocesseur. Les couleurs et la police sont des variables en tête de fichier. Les couleurs des thèmes de BD sont dans `THEMES`, dans `build.py` : elles sont partagées avec les couvertures des BD et ne se changent pas ici.
+
+## Relire avant de pousser
+
+Après chaque modification, générer le site :
+
+```bash
+python3 build.py _site
+```
+
+Puis le servir en local (la configuration `site` de `.claude/launch.json` sert `_site` sur le port 4173) et regarder les pages touchées, plus l'accueil :
+
+- en largeur d'ordinateur et de téléphone, sans défilement horizontal ;
+- la navigation et les liens de la page ;
+- pour une page de BD : les planches s'affichent et le PDF se télécharge.
+
+Montrer le résultat à l'utilisateur avant de pousser.
+
+## Après un push
+
+Vérifier que le déploiement a réussi, puis que la page répond à son adresse :
+
+```bash
+gh run list --repo jsorant/jsorant.github.io --limit 1
+```
+
+Si l'Action échoue, c'est presque toujours `build.py` qui refuse un fichier (JSON mal formé, date illisible, champ manquant) : le site en ligne reste alors sur sa version précédente. Corriger, régénérer en local, repousser.
