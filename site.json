@@ -14,8 +14,9 @@
     "intro": "Avec ces mini-BD, j'essaie de présenter des concepts du craft pour les rendre accessibles aux non-initiés. Chacune se lit en ligne en quelques minutes, ou se télécharge en PDF."
   },
   "links": [
-    {"label": "LinkedIn", "url": "https://www.linkedin.com/in/jeremy-sorant/"},
-    {"label": "GitHub", "url": "https://github.com/jsorant"},
-    {"label": "Software Crafters Lyon", "url": "https://www.meetup.com/fr-FR/software-craftsmanship-lyon/"}
+    {"label": "LinkedIn", "url": "https://www.linkedin.com/in/jeremy-sorant/", "icon": "linkedin"},
+    {"label": "GitHub", "url": "https://github.com/jsorant", "icon": "github"},
+    {"label": "Software Crafters Lyon (Meetup)", "url": "https://www.meetup.com/fr-FR/software-craftsmanship-lyon/"},
+    {"label": "Software Crafters Lyon (Guild)", "url": "https://guild.host/software-crafters-lyon"}
   ]
 }
