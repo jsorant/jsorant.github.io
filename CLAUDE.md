@@ -59,7 +59,7 @@ Créer `pages/<nom>.json`. `<nom>` fait l'adresse (`/<nom>/`) : en minuscules, s
 }
 ```
 
-Le `title` d'un groupe, ainsi que l'`url` et la `note` d'un élément, sont facultatifs. `title` et `intro` de la section sont obligatoires : l'intro sert aussi de description à l'accueil et dans les aperçus de partage.
+Le `title` d'un groupe, ainsi que l'`url` et la `note` d'un élément, sont facultatifs. Dans une `note`, `[libellé](https://…)` fait un lien (par exemple vers la vidéo d'un talk). `title` et `intro` de la section sont obligatoires : l'intro sert aussi de description à l'accueil et dans les aperçus de partage.
 
 Ne pas inventer de contenu : les éléments viennent de l'utilisateur ou d'une source qu'il désigne. Une bonne part existe déjà dans le README du profil, [`jsorant/jsorant`](https://github.com/jsorant/jsorant) (talks, ateliers, katas, `Readings/`, `Videos/`).
 
