@@ -24,6 +24,7 @@ Le site est public et en français. Tout ce qui est poussé sur `main` est mis e
 - `static/` : la feuille de style, la police, l'avatar, l'icône et l'aperçu de partage du site. Tout y est copié tel quel à la racine du site.
 - `build.py` : le générateur. Il ne dépend que de la bibliothèque standard de Python 3.
 - `.github/workflows/deploy.yml` : lance `build.py` et déploie à chaque push sur `main`.
+- `.github/workflows/check.yml` : lance `build.py` sur chaque PR, pour qu'un fichier refusé se voie avant le merge.
 - `_site/` (non versionné) : le site généré en local.
 
 ## Ce qu'on ne fait pas
