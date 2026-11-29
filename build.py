@@ -37,8 +37,8 @@ SERIES = {
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 LABELS = {
-    "fr": {"download": "Télécharger le PDF", "all": "Toutes les BD", "published": "Publiée en", "revised": "révisée en", "page": "Planche", "pages": "planches", "next": "BD suivante : "},
-    "en": {"download": "Download the PDF", "all": "All comics", "published": "Published in", "revised": "revised in", "page": "Page", "pages": "pages", "next": "Next comic: "},
+    "fr": {"download": "Télécharger le PDF", "all": "Toutes les BD", "published": "Publiée en", "revised": "révisée en", "page": "Planche", "next": "BD suivante : "},
+    "en": {"download": "Download the PDF", "all": "All comics", "published": "Published in", "revised": "revised in", "page": "Page", "next": "Next comic: "},
 }
 OTHER_LANGUAGE = {"fr": "Lire en français", "en": "Read in English"}
 ICONS = {
@@ -168,7 +168,7 @@ class Site:
         return f"""<li style="--theme: {THEME_BY_NAME[comic['theme']]['color']}">
 <a class="cover" href="{url}"><img src="{url}fr/{cover}" width="{edition['width']}" height="{edition['height']}" alt="" loading="lazy"></a>
 <h3><a href="{url}">{esc(edition['title'])}</a></h3>
-<p>{esc(comic['series'])} · {show_date(comic['published']).capitalize()} · {edition['pages']} planches{langs}</p>
+<p>{esc(comic['series'])} · {show_date(comic['published']).capitalize()}{langs}</p>
 </li>"""
 
     def tiles(self):
@@ -256,14 +256,14 @@ class Site:
         body = f"""<header class="reader">
 <a class="back" href="/comics/">← {labels['all']}</a>
 <h1>{esc(edition['title'])}</h1>
-<p class="facts"><span>{esc(theme['name'])}</span> · {esc(comic['series'])} · {dates} · {edition['pages']} {labels['pages']}</p>
+<p class="facts"><span>{esc(theme['name'])}</span> · {esc(comic['series'])} · {dates}</p>
 <p class="actions">{download}{others}</p>
 </header>
 <main class="planches">
 {planches}
 </main>
 <p class="actions end">{end}<a class="button quiet" href="/comics/">{labels['all']}</a></p>"""
-        description = f"{comic['series']} · {theme['name']} · {edition['pages']} {labels['pages']}"
+        description = f"{comic['series']} · {theme['name']}"
         year, month = month_year(comic["published"])
         data = {
             "@type": "ComicStory",
