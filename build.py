@@ -4,7 +4,7 @@
 
 Le script ne dépend que de la bibliothèque standard. Il lit :
 
-    site.json                        le nom du site, l'accueil, les liens (et leur icône dans la navigation)
+    site.json                        le nom du site, l'accueil (où `[libellé](url)` fait un lien), les liens (et leur icône dans la navigation)
     comics/<thème>/<slug>/meta.json  une BD : titre, thème, série, dates, éditions
     pages/<nom>.json                 une section faite de listes de liens (ateliers, livres…)
     static/                          la feuille de style, la police, les images du site
@@ -49,6 +49,19 @@ ICONS = {
 
 def esc(text):
     return html.escape(text, quote=True)
+
+
+LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+
+
+def rich(text):
+    """Un texte où `[libellé](https://…)` devient un lien."""
+    return LINK.sub(lambda m: f'<a href="{m[2]}">{m[1]}</a>', esc(text))
+
+
+def plain(text):
+    """Le même texte sans ses liens, pour les descriptions."""
+    return LINK.sub(lambda m: m[1], text)
 
 
 def month_year(text):
@@ -138,25 +151,24 @@ class Site:
     def home(self):
         home = self.config["home"]
         sections = "".join(f'<li><a href="{s["url"]}"><strong>{esc(s["title"])}</strong><span>{esc(s["intro"])}</span></a></li>' for s in self.sections)
-        latest = sorted(self.comics, key=reading_order, reverse=True)[:4]
+        community = home["community"]
+        community_links = "".join(f'<li><a href="{esc(link["url"])}">{esc(link["label"])}</a></li>' for link in community["links"])
         body = f"""<header class="hero">
 <img src="/avatar.webp" width="320" height="320" alt="">
 <div>
 <h1>{esc(home['title'])}</h1>
-{''.join(f'<p>{esc(paragraph)}</p>' for paragraph in home['intro'])}
+{''.join(f'<p>{rich(paragraph)}</p>' for paragraph in home['intro'])}
 </div>
 </header>
 <main>
 <ul class="sections">{sections}</ul>
-<section>
-<h2>Dernières BD</h2>
-<ul class="comics">
-{chr(10).join(self.comic_card(comic) for comic in latest)}
-</ul>
-<p class="more"><a href="/comics/">Toutes les BD →</a></p>
+<section class="community">
+<h2>{esc(community['title'])}</h2>
+{''.join(f'<p>{rich(paragraph)}</p>' for paragraph in community['intro'])}
+<ul class="links">{community_links}</ul>
 </section>
 </main>"""
-        self.write("/", "fr", self.config["name"], home["intro"][0], body)
+        self.write("/", "fr", self.config["name"], plain(home["intro"][0]), body)
 
     def comics_index(self):
         section = self.config["comics"]
