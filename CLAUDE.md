@@ -70,7 +70,7 @@ Une section qui n'est pas une liste de liens (un texte long, une galerie, un age
 
 ### Retoucher le style
 
-Tout est dans `static/style.css`, sans préprocesseur. Les couleurs sont des variables en tête de fichier, avec leurs valeurs pour le mode sombre. Le style imite une BD (fond tramé, bordures encrées, ombres de couleur) : utiliser ces variables plutôt qu'une couleur écrite en dur. Le texte est en Alata et les titres en Fredoka, deux polices sous licence OFL servies depuis `static/`. Les couleurs des thèmes de BD sont dans `THEMES`, dans `build.py` : elles sont partagées avec les couvertures des BD et ne se changent pas ici.
+Tout est dans `static/style.css`, sans préprocesseur. Les couleurs sont des variables en tête de fichier. Le site n'a pas de mode sombre pour le moment. Le style imite une BD (fond tramé, bordures encrées, ombres de couleur) : utiliser ces variables plutôt qu'une couleur écrite en dur. Le texte est en Alata et les titres en Fredoka, deux polices sous licence OFL servies depuis `static/`. Les couleurs des thèmes de BD sont dans `THEMES`, dans `build.py` : elles sont partagées avec les couvertures des BD et ne se changent pas ici.
 
 ## Relire avant de pousser
 
