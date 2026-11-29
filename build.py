@@ -102,8 +102,18 @@ class Site:
         self.sections += [{"url": f"/{name}/", "title": page["title"], "intro": page["intro"]} for name, page in self.pages.items()]
         self.urls = []
 
-    def write(self, url, lang, title, description, body, image="/og.jpg", theme=None):
-        """Écrit une page du site à l'adresse `url` (« /comics/ » → comics/index.html)."""
+    def person(self):
+        """L'auteur du site, pour les données structurées."""
+        same_as = [link["url"] for link in self.config["links"] if link.get("icon")]
+        return {"@type": "Person", "name": self.config["name"], "url": f"{self.base}/", "image": f"{self.base}/avatar.webp", "sameAs": same_as}
+
+    def write(self, url, lang, title, description, body, image="/og.jpg", theme=None, data=None):
+        """Écrit une page du site à l'adresse `url` (« /comics/ » → comics/index.html).
+
+        `data` : les données structurées (schema.org) de la page, pour les moteurs de recherche."""
+        structured = ""
+        if data:
+            structured = f'\n<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False).replace("</", "<\\/")}</script>'
         nav = "".join(f'<a href="{s["url"]}"{" aria-current=\"page\"" if url.startswith(s["url"]) else ""}>{esc(s["title"])}</a>' for s in self.sections)
         icons = "".join(
             f'<a class="icon" href="{esc(link["url"])}" aria-label="{esc(link["label"])}" title="{esc(link["label"])}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="{ICONS[link["icon"]]}"/></svg></a>'
@@ -127,7 +137,7 @@ class Site:
 <meta property="og:image" content="{self.base}{image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css">{structured}
 </head>
 <body{f' style="--theme: {theme}"' if theme else ''}>
 <nav><span class="brand"><a class="name" href="/">{esc(self.config['name'])}</a>{icons}</span>{nav}</nav>
@@ -150,12 +160,16 @@ class Site:
         return f"""<li style="--theme: {THEME_BY_NAME[comic['theme']]['color']}">
 <a class="cover" href="{url}"><img src="{url}fr/01.webp" width="{edition['width']}" height="{edition['height']}" alt="" loading="lazy"></a>
 <h3><a href="{url}">{esc(edition['title'])}</a></h3>
-<p>{esc(comic['series'])} · {show_date(comic['published']).capitalize()}{langs}</p>
+<p>{esc(comic['series'])} · {show_date(comic['published']).capitalize()} · {edition['pages']} planches{langs}</p>
 </li>"""
+
+    def tiles(self):
+        """Les tuiles des sections, sur l'accueil et la page 404."""
+        return "".join(f'<li><a href="{s["url"]}"><strong>{esc(s["title"])}</strong><span>{esc(s["intro"])}</span></a></li>' for s in self.sections)
 
     def home(self):
         home = self.config["home"]
-        sections = "".join(f'<li><a href="{s["url"]}"><strong>{esc(s["title"])}</strong><span>{esc(s["intro"])}</span></a></li>' for s in self.sections)
+        sections = self.tiles()
         community = home["community"]
         community_links = "".join(f'<li><a href="{esc(link["url"])}">{esc(link["label"])}</a></li>' for link in community["links"])
         body = f"""<header class="hero">
@@ -173,7 +187,7 @@ class Site:
 <ul class="links">{community_links}</ul>
 </section>
 </main>"""
-        self.write("/", "fr", self.config["name"], plain(home["intro"][0]), body)
+        self.write("/", "fr", self.config["name"], plain(home["intro"][0]), body, data=self.person())
 
     def comics_index(self):
         section = self.config["comics"]
@@ -221,7 +235,7 @@ class Site:
         body = f"""<header class="reader">
 <a class="back" href="/comics/">← {labels['all']}</a>
 <h1>{esc(edition['title'])}</h1>
-<p class="facts"><span>{esc(theme['name'])}</span> · {esc(comic['series'])} · {dates}</p>
+<p class="facts"><span>{esc(theme['name'])}</span> · {esc(comic['series'])} · {dates} · {edition['pages']} {labels['pages']}</p>
 <p class="actions">{download}{others}</p>
 </header>
 <main class="planches">
@@ -229,7 +243,17 @@ class Site:
 </main>
 <p class="actions end">{end}<a class="button quiet" href="/comics/">{labels['all']}</a></p>"""
         description = f"{comic['series']} · {theme['name']} · {edition['pages']} {labels['pages']}"
-        self.write(comic_url(comic, lang), lang, edition["title"], description, body, image=f"{files}og.jpg", theme=theme["color"])
+        year, month = month_year(comic["published"])
+        data = {
+            "@type": "ComicStory",
+            "name": edition["title"],
+            "url": f"{self.base}{comic_url(comic, lang)}",
+            "inLanguage": lang,
+            "datePublished": f"{year}-{month:02d}",
+            "image": f"{self.base}{files}og.jpg",
+            "author": self.person(),
+        }
+        self.write(comic_url(comic, lang), lang, edition["title"], description, body, image=f"{files}og.jpg", theme=theme["color"], data=data)
 
     def list_page(self, name, page):
         """Une section de listes : `groups` → `items` (`label`, et au choix `url`, `note`, où `[libellé](https://…)` fait un lien)."""
@@ -263,7 +287,14 @@ class Site:
                 self.comic(comic, lang)
         for name, page in self.pages.items():
             self.list_page(name, page)
-        self.write("/404.html", "fr", "Page introuvable", "Page introuvable.", '<header><h1>Page introuvable</h1><p><a href="/">← Retour à l\'accueil</a></p></header>')
+        not_found = f"""<header>
+<h1>Page introuvable</h1>
+<p>Cette page n'existe pas ou plus. Voici les sections du site, et <a href="/">l'accueil</a>.</p>
+</header>
+<main>
+<ul class="sections">{self.tiles()}</ul>
+</main>"""
+        self.write("/404.html", "fr", "Page introuvable", "Page introuvable.", not_found)
         with open(f"{self.out}/sitemap.xml", "w", encoding="utf-8") as out:
             out.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
             out.writelines(f"<url><loc>{self.base}{url}</loc></url>\n" for url in self.urls)
