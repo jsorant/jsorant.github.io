@@ -172,6 +172,16 @@ class Site:
         sections = self.tiles()
         community = home["community"]
         community_links = "".join(f'<li><a href="{esc(link["url"])}">{esc(link["label"])}</a></li>' for link in community["links"])
+        contact = ""
+        if home.get("contact"):
+            block = home["contact"]
+            button = f'<p class="actions"><a class="button" href="{esc(block["button"]["url"])}">{esc(block["button"]["label"])}</a></p>' if block.get("button") else ""
+            contact = f"""
+<section class="contact">
+<h2>{esc(block['title'])}</h2>
+{''.join(f'<p>{rich(paragraph)}</p>' for paragraph in block['intro'])}
+{button}
+</section>"""
         body = f"""<header class="hero">
 <img src="/avatar.webp" width="320" height="320" alt="">
 <div>
@@ -185,7 +195,7 @@ class Site:
 <h2>{esc(community['title'])}</h2>
 {''.join(f'<p>{rich(paragraph)}</p>' for paragraph in community['intro'])}
 <ul class="links">{community_links}</ul>
-</section>
+</section>{contact}
 </main>"""
         self.write("/", "fr", self.config["name"], plain(home["intro"][0]), body, data=self.person())
 

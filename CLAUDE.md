@@ -39,7 +39,7 @@ Le site est public et en français. Tout ce qui est poussé sur `main` est mis e
 
 ### Modifier un texte
 
-Les textes de l'accueil et de la section BD sont dans `site.json`. La tuile BD de l'accueil prend le `summary` de `comics`, la page BD son `intro`. Dans les paragraphes de l'accueil (`home.intro`, `home.community.intro`), `[libellé](https://…)` fait un lien. Le titre et l'intro d'une section sont dans son `pages/<nom>.json`.
+Les textes de l'accueil et de la section BD sont dans `site.json`. La tuile BD de l'accueil prend le `summary` de `comics`, la page BD son `intro`. Dans les paragraphes de l'accueil (`home.intro`, `home.community.intro`, `home.contact.intro`), `[libellé](https://…)` fait un lien. La section `home.contact` (« Besoin d'accompagnement ? ») est facultative ; son `button` est un bouton vers l'adresse de contact. Le titre et l'intro d'une section sont dans son `pages/<nom>.json`.
 
 ### Ajouter une section de listes
 
