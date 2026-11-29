@@ -61,10 +61,24 @@ nav a[aria-current] {
   color: var(--ink);
 }
 
-nav .name {
+nav .brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
   margin-right: auto;
+}
+
+nav .name {
   color: var(--ink);
   font-size: 20px;
+}
+
+nav .icon {
+  display: flex;
+}
+
+nav .icon svg {
+  fill: currentColor;
 }
 
 /* Titres et en-têtes de page */
