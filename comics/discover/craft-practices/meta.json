@@ -1,0 +1,22 @@
+{
+  "editions": {
+    "fr": {
+      "title": "Zoom sur les pratiques du Craft",
+      "pdf": "Zoom sur les pratiques du Craft.pdf",
+      "pages": 15,
+      "width": 1600,
+      "height": 2000
+    },
+    "en": {
+      "title": "Focus on Craft practices",
+      "pdf": "Focus on Craft practices.pdf",
+      "pages": 15,
+      "width": 1600,
+      "height": 2000
+    }
+  },
+  "slug": "craft-practices",
+  "theme": "Découvrir",
+  "series": "Concepts craft",
+  "published": "mars 2024"
+}

@@ -1,0 +1,16 @@
+{
+  "editions": {
+    "fr": {
+      "title": "Le Behavior Driven Development",
+      "pdf": "Le Behavior Driven Development.pdf",
+      "pages": 15,
+      "width": 1600,
+      "height": 2000
+    }
+  },
+  "slug": "bdd",
+  "theme": "Tester",
+  "series": "Concepts craft",
+  "published": "avril 2024",
+  "rank": 2
+}

@@ -1,0 +1,15 @@
+{
+  "editions": {
+    "fr": {
+      "title": "Les katas",
+      "pdf": "Les katas.pdf",
+      "pages": 18,
+      "width": 1600,
+      "height": 2000
+    }
+  },
+  "slug": "katas",
+  "theme": "Progresser",
+  "series": "Concepts craft",
+  "published": "mai 2024"
+}

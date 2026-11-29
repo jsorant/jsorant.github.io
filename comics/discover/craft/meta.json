@@ -1,0 +1,22 @@
+{
+  "editions": {
+    "fr": {
+      "title": "Découvrez le Craft",
+      "pdf": "Découvrez le Craft.pdf",
+      "pages": 11,
+      "width": 1600,
+      "height": 2000
+    },
+    "en": {
+      "title": "Discover the Craft",
+      "pdf": "Discover the Craft.pdf",
+      "pages": 11,
+      "width": 1600,
+      "height": 2000
+    }
+  },
+  "slug": "craft",
+  "theme": "Découvrir",
+  "series": "Concepts craft",
+  "published": "mars 2024"
+}
