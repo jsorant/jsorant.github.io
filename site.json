@@ -28,7 +28,7 @@
   "comics": {
     "title": "BD",
     "summary": "Quelques planches pour donner envie de coder autrement.",
-    "intro": "Avec ces mini-BD, j'essaie de présenter des concepts du craft pour les rendre accessibles aux non-initiés. Chacune se lit en ligne en quelques minutes, ou se télécharge en PDF. Certaines existent aussi en anglais."
+    "intro": "Avec ces mini-BD, j'essaie de présenter des concepts du craft pour les rendre accessibles aux non-initiés. Chacune se lit en ligne en quelques minutes, ou se télécharge en PDF."
   },
   "links": [
     {"label": "LinkedIn", "url": "https://www.linkedin.com/in/jeremy-sorant/", "icon": "linkedin"},
