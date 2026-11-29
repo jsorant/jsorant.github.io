@@ -59,6 +59,12 @@ def rich(text):
     return LINK.sub(lambda m: f'<a href="{m[2]}">{m[1]}</a>', esc(text))
 
 
+def highlight(title):
+    """« Nom, accroche » → l'accroche passée au surligneur."""
+    name, sep, tagline = title.rpartition(", ")
+    return f'{esc(name)}{sep}<mark>{esc(tagline)}</mark>' if sep else esc(title)
+
+
 def plain(text):
     """Le même texte sans ses liens, pour les descriptions."""
     return LINK.sub(lambda m: m[1], text)
@@ -165,7 +171,10 @@ class Site:
 
     def tiles(self):
         """Les tuiles des sections, sur l'accueil et la page 404."""
-        return "".join(f'<li><a href="{s["url"]}"><strong>{esc(s["title"])}</strong><span>{esc(s["intro"])}</span></a></li>' for s in self.sections)
+        return "".join(
+            f'<li style="--accent: {THEMES[i % len(THEMES)]["color"]}"><a href="{s["url"]}"><strong>{esc(s["title"])}</strong><span>{esc(s["intro"])}</span></a></li>'
+            for i, s in enumerate(self.sections)
+        )
 
     def home(self):
         home = self.config["home"]
@@ -185,8 +194,8 @@ class Site:
         body = f"""<header class="hero">
 <img src="/avatar.webp" width="320" height="320" alt="">
 <div>
-<h1>{esc(home['title'])}</h1>
-{''.join(f'<p>{rich(paragraph)}</p>' for paragraph in home['intro'])}
+<h1>{highlight(home['title'])}</h1>
+<div class="bubble">{''.join(f'<p>{rich(paragraph)}</p>' for paragraph in home['intro'])}</div>
 </div>
 </header>
 <main>
