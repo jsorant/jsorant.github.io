@@ -29,20 +29,7 @@ nav .name,
   --marker-ink: #111111;
   --theme: #c97a12;
   --accent: var(--theme);
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #ececec;
-    --muted: #a3a8b3;
-    --line: #34302a;
-    --paper: #1a1814;
-    --dots: #26221c;
-    --card: #23201b;
-    --marker: #8a5d0a;
-    --marker-ink: #fdf3dc;
-  }
+  color-scheme: light;
 }
 
 * {
