@@ -37,8 +37,8 @@ SERIES = {
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 LABELS = {
-    "fr": {"download": "Télécharger le PDF", "all": "Toutes les BD", "published": "Publiée en", "revised": "révisée en", "page": "Planche", "pages": "planches"},
-    "en": {"download": "Download the PDF", "all": "All comics", "published": "Published in", "revised": "revised in", "page": "Page", "pages": "pages"},
+    "fr": {"download": "Télécharger le PDF", "all": "Toutes les BD", "published": "Publiée en", "revised": "révisée en", "page": "Planche", "pages": "planches", "next": "BD suivante : "},
+    "en": {"download": "Download the PDF", "all": "All comics", "published": "Published in", "revised": "revised in", "page": "Page", "pages": "pages", "next": "Next comic: "},
 }
 OTHER_LANGUAGE = {"fr": "Lire en français", "en": "Read in English"}
 ICONS = {
@@ -81,6 +81,11 @@ def reading_order(comic):
     return month_year(comic["published"]), comic.get("rank", 0), comic["slug"]
 
 
+def library_order(comic):
+    """L'ordre de la page BD : par thème, puis par ordre de lecture."""
+    return [t["name"] for t in THEMES].index(comic["theme"]), reading_order(comic)
+
+
 def comic_url(comic, lang="fr"):
     url = f"/comics/{THEME_BY_NAME[comic['theme']]['dir']}/{comic['slug']}/"
     return url if lang == "fr" else f"{url}{lang}/"
@@ -104,7 +109,7 @@ class Site:
             f'<a class="icon" href="{esc(link["url"])}" aria-label="{esc(link["label"])}" title="{esc(link["label"])}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="{ICONS[link["icon"]]}"/></svg></a>'
             for link in self.config["links"] if link.get("icon")
         )
-        links = " · ".join(f'<a href="{esc(link["url"])}">{esc(link["label"])}</a>' for link in self.config["links"])
+        links = "".join(f' · <a href="{esc(link["url"])}">{esc(link["label"])}</a>' for link in self.config["links"] if not link.get("icon"))
         full_title = title if url == "/" else f"{title} · {self.config['name']}"
         page = f"""<!doctype html>
 <html lang="{lang}">
@@ -127,7 +132,7 @@ class Site:
 <body{f' style="--theme: {theme}"' if theme else ''}>
 <nav><span class="brand"><a class="name" href="/">{esc(self.config['name'])}</a>{icons}</span>{nav}</nav>
 {body}
-<footer><p>{esc(self.config['tagline'])} · {links}</p></footer>
+<footer><p>{esc(self.config['tagline'])}{links}</p></footer>
 </body>
 </html>
 """
@@ -200,7 +205,15 @@ class Site:
         if comic.get("revised"):
             dates += f", {labels['revised']} {show_date(comic['revised'], lang)}"
         others = "".join(f'<a class="button quiet" href="{comic_url(comic, other)}" hreflang="{other}">{OTHER_LANGUAGE[other]}</a>' for other in comic["editions"] if other != lang)
-        download = f'<a class="button" href="{files}{quote(edition["pdf"])}" download>{labels["download"]}</a>'
+        pdf = f'href="{files}{quote(edition["pdf"])}" download>{labels["download"]}</a>'
+        download = f'<a class="button" {pdf}'
+        same_lang = sorted((c for c in self.comics if lang in c["editions"]), key=library_order)
+        following = same_lang[same_lang.index(comic) + 1:]
+        if following:
+            nxt = following[0]
+            end = f'<a class="button" href="{comic_url(nxt, lang)}">{labels["next"]}{esc(nxt["editions"][lang]["title"])} →</a><a class="button quiet" {pdf}'
+        else:
+            end = download
         planches = "\n".join(
             f'<img src="{files}{n:02d}.webp" width="{edition["width"]}" height="{edition["height"]}" alt="{labels["page"]} {n}"{"" if n == 1 else " loading=\"lazy\""}>'
             for n in range(1, edition["pages"] + 1)
@@ -214,7 +227,7 @@ class Site:
 <main class="planches">
 {planches}
 </main>
-<p class="actions end">{download}<a class="button quiet" href="/comics/">{labels['all']}</a></p>"""
+<p class="actions end">{end}<a class="button quiet" href="/comics/">{labels['all']}</a></p>"""
         description = f"{comic['series']} · {theme['name']} · {edition['pages']} {labels['pages']}"
         self.write(comic_url(comic, lang), lang, edition["title"], description, body, image=f"{files}og.jpg", theme=theme["color"])
 
