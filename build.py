@@ -311,6 +311,7 @@ class Site:
     def resources_page(self, name, page):
         """Une section de ressources filtrables : `types`, `themes`, puis `resources`
         (`label`, `type`, `themes`, et au choix `url`, `author`, `lang`, `cover`, une image de `static/covers/`,
+        `minutes`, la durée d'un talk, `favorite`, un coup de cœur affiché en tête,
         et `alternate`, la même ressource dans une autre langue : `lang`, `label`, `url`).
 
         Chaque ressource porte ses étiquettes ; `static/filters.js` ajoute les filtres. Sans JavaScript, tout reste affiché."""
@@ -325,21 +326,28 @@ class Site:
         def chips(kind, names):
             used = [n for n in names if any(n == r["type"] or n in r["themes"] for r in page["resources"])]
             buttons = "".join(f'<button type="button" data-value="{slug(n)}">{esc(n)}</button>' for n in used)
-            return f'<div class="chips" data-filter="{kind}" role="group" aria-label="{"Thème" if kind == "theme" else "Type"}"><button type="button" data-value="" aria-pressed="true">Tout</button>{buttons}</div>'
+            title = "Thème" if kind == "theme" else "Type"
+            return f'<div class="filter" role="group" aria-labelledby="filter-{kind}"><span class="filter-label" id="filter-{kind}">{title}</span><div class="chips" data-filter="{kind}"><button type="button" data-value="" aria-pressed="true">Tout</button>{buttons}</div></div>'
 
         cards = []
-        for resource in page["resources"]:
+        # Les coups de cœur d'abord, puis l'ordre du fichier.
+        for resource in sorted(page["resources"], key=lambda r: not r.get("favorite")):
             label = f'<a href="{esc(resource["url"])}">{esc(resource["label"])}</a>' if resource.get("url") else esc(resource["label"])
             lang = resource.get("lang", "fr")
             cover = f'<img src="/covers/{esc(resource["cover"])}" width="96" height="128" alt="" loading="lazy">' if resource.get("cover") else ""
-            author = f'<p>{esc(resource["author"])}</p>' if resource.get("author") else ""
+            facts = [esc(resource["author"])] if resource.get("author") else []
+            if resource.get("minutes"):
+                hours, minutes = divmod(resource["minutes"], 60)
+                facts.append(f"{hours} h {minutes:02d}" if hours and minutes else f"{hours} h" if hours else f"{minutes} min")
+            author = f'<p>{" · ".join(facts)}</p>' if facts else ""
             if resource.get("alternate"):
                 other = resource["alternate"]
                 author += f'<p class="alternate">{OTHER_LANGUAGE_VERSION[other["lang"]]} : <a href="{esc(other["url"])}" lang="{other["lang"]}">{esc(other["label"])}</a></p>'
             tags = "".join(f"<li>{esc(t)}</li>" for t in resource["themes"])
-            cards.append(f"""<li data-type="{slug(resource['type'])}" data-themes="{' '.join(slug(t) for t in resource['themes'])}"{f' class="with-cover"' if cover else ''}>{cover}<div>
+            favorite = '<li class="favorite">★ Coup de cœur</li>' if resource.get("favorite") else ""
+            cards.append(f"""<li data-type="{slug(resource['type'])}" data-themes="{' '.join(slug(t) for t in resource['themes'])}"{' class="favorite"' if resource.get('favorite') else ''}>{cover}<div>
 <h3{f' lang="{lang}"' if lang != "fr" else ''}>{label}</h3>{author}
-<ul class="tags"><li class="type">{esc(resource['type'])}</li>{tags}{'<li class="lang">EN</li>' if lang == 'en' else ''}</ul>
+<ul class="tags">{favorite}<li class="type">{esc(resource['type'])}</li>{tags}{'<li class="lang">EN</li>' if lang == 'en' else ''}</ul>
 </div></li>""")
         body = f"""<header>
 <h1>{esc(page['title'])}</h1>
@@ -354,6 +362,7 @@ class Site:
 <ul class="resources">
 {chr(10).join(cards)}
 </ul>
+<p class="empty" hidden>Aucune ressource ne correspond à ce filtre. <button type="button" class="button quiet">Tout afficher</button></p>
 </main>
 <script src="/filters.js" defer></script>"""
         self.write(f"/{name}/", "fr", page["title"], page["intro"], body)

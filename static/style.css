@@ -404,11 +404,24 @@ header.reader {
   margin-top: 28px;
 }
 
+.filter {
+  display: flex;
+  gap: 8px 12px;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.filter-label {
+  flex: none;
+  width: 52px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 12px;
 }
 
 .chips button {
@@ -422,8 +435,9 @@ header.reader {
   cursor: pointer;
 }
 
-.chips[data-filter="type"] button {
-  border-style: dashed;
+.chips[data-filter="type"] button,
+.tags .type {
+  border-radius: 4px;
 }
 
 .chips button:hover {
@@ -433,7 +447,6 @@ header.reader {
 .chips button[aria-pressed="true"] {
   background: var(--marker);
   color: var(--marker-ink);
-  border-style: solid;
   box-shadow: 2px 2px 0 var(--ink);
 }
 
@@ -524,7 +537,36 @@ header.reader {
 }
 
 .tags .type {
-  border-style: dashed;
+  background: var(--ink);
+  color: var(--card);
+}
+
+.resources > li.favorite {
+  box-shadow: 4px 4px 0 var(--marker);
+}
+
+.tags .favorite {
+  background: var(--marker);
+  color: var(--marker-ink);
+}
+
+.empty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 24px 0 0;
+  color: var(--muted);
+}
+
+.empty[hidden] {
+  display: none;
+}
+
+.empty .button {
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
 }
 
 .tags .lang {
@@ -548,6 +590,11 @@ footer p {
 }
 
 @media (max-width: 520px) {
+  .filter {
+    flex-direction: column;
+    gap: 4px;
+  }
+
   .hero {
     flex-direction: column;
     align-items: flex-start;
