@@ -489,6 +489,16 @@ header.reader {
   border-radius: 4px;
 }
 
+.resources img.square {
+  height: 72px;
+  background: white;
+}
+
+.resources img.wide {
+  width: 112px;
+  height: 63px;
+}
+
 .resources > li > div {
   min-width: 0;
 }
