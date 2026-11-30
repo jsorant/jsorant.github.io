@@ -15,7 +15,7 @@
       "title": "Ateliers",
       "layout": "talks",
       "items": [
-        {"label": "Reprendre la main sur mon backend Node", "url": "https://github.com/jsorant/kata-refacto-backend-node", "note": "Sur un backend Express, poser des tests à tous les niveaux, faire évoluer l'architecture vers l'hexagonal et coder en double loop TDD.", "cover": "atelier-backend-node.webp"}
+        {"label": "Reprendre la main sur mon backend Node", "url": "https://github.com/jsorant/kata-refacto-backend-node", "note": "Sur un backend Express de comptes bancaires : tests end-to-end, de composant, d'intégration et unitaires, architecture hexagonale et double loop TDD.", "cover": "atelier-backend-node.webp"}
       ]
     }
   ]
