@@ -2,7 +2,7 @@
   "title": "Ressources",
   "intro": "Les livres, conférences et podcasts qui m'ont aidé à progresser.",
   "types": ["Livre", "Conférence", "Chaîne YouTube", "Podcast"],
-  "themes": ["Pour commencer", "Craft en général", "TDD", "Tests", "Refactoring", "Legacy", "DDD", "FP", "Architecture", "API REST", "Produit et organisation", "Sécurité", "Fun"],
+  "themes": ["Pour commencer", "Craft en général", "TDD", "BDD/ATDD", "Tests", "Refactoring", "Legacy", "DDD", "FP", "Architecture", "API REST", "Produit et organisation", "Sécurité", "Fun"],
   "resources": [
     {"label": "Software Craft", "author": "Cyrille Martraire, Arnaud Thiéfaine, Dorra Bartaguiz, Fabien Hiegel, Houssam Fakih", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "cover": "software-craft.webp", "favorite": true},
     {"label": "Clean Craftsmanship", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer", "Craft en général", "TDD"], "lang": "en", "cover": "clean-craftsmanship.webp"},
@@ -15,6 +15,10 @@
     {"label": "Clean Agile", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général"], "lang": "en", "cover": "clean-agile.webp"},
     {"label": "The Clean Coder", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général"], "lang": "en", "cover": "clean-coder.webp"},
     {"label": "Refactoring: Improving the Design of Existing Code", "author": "Martin Fowler", "type": "Livre", "themes": ["Refactoring"], "lang": "en", "cover": "refactoring.webp"},
+    {"label": "Itérations Product(ives)", "author": "Colin Damon", "type": "Livre", "themes": ["Craft en général", "TDD"], "cover": "iterations-productives.webp"},
+    {"label": "System Design Interview: An Insider's Guide", "author": "Alex Xu", "type": "Livre", "themes": ["Architecture"], "lang": "en", "cover": "system-design-interview.webp"},
+    {"label": "Test-Driven Development: By Example", "author": "Kent Beck", "type": "Livre", "themes": ["TDD"], "lang": "en", "cover": "tdd-by-example.webp"},
+    {"label": "ATDD by Example: A Practical Guide to Acceptance Test-Driven Development", "author": "Markus Gärtner", "type": "Livre", "themes": ["BDD/ATDD"], "lang": "en", "cover": "atdd-by-example.webp"},
 
     {"label": "Y'en a marre du software craftsmanship !", "author": "Julien Topçu et Yann Danot", "type": "Conférence", "themes": ["Craft en général"], "url": "https://www.youtube.com/watch?v=KpQ-t9wWU3k", "cover": "y-en-a-marre-du.webp", "minutes": 95},
     {"label": "Un développeur sous couverture parmi les utilisateurs", "author": "Aurélien Boudoux", "type": "Conférence", "themes": ["Produit et organisation"], "url": "https://youtu.be/C-zaS_5sGz0", "cover": "un-developpeur-sous-couverture-parmi.webp", "minutes": 45},
@@ -40,6 +44,7 @@
     {"label": "BreizhCamp", "type": "Chaîne YouTube", "themes": ["Craft en général"], "url": "https://www.youtube.com/@BreizhCamp/videos", "cover": "breizhcamp.webp"},
     {"label": "Devoxx FR", "type": "Chaîne YouTube", "themes": ["Craft en général"], "url": "https://www.youtube.com/@DevoxxFRvideos", "cover": "devoxxfr.webp"},
     {"label": "Devoxx", "type": "Chaîne YouTube", "themes": ["Craft en général"], "lang": "en", "url": "https://www.youtube.com/@DevoxxForever", "cover": "devoxx.webp"},
+    {"label": "Software Crafters Lyon", "type": "Chaîne YouTube", "themes": ["Craft en général"], "url": "https://www.youtube.com/@softwarecrafterslyon9383", "cover": "software-crafters-lyon.webp"},
 
     {"label": "PunkinDev", "type": "Podcast", "themes": ["Craft en général"], "url": "https://podcast.ausha.co/punkindev", "cover": "punkindev.webp"},
     {"label": "Artisan Développeur", "type": "Podcast", "themes": ["Craft en général"], "url": "https://artisandeveloppeur.fr/podcast/", "cover": "artisan.webp"}
