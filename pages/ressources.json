@@ -6,7 +6,7 @@
   "resources": [
     {"label": "Software Craft", "author": "Cyrille Martraire, Arnaud Thiéfaine, Dorra Bartaguiz, Fabien Hiegel, Houssam Fakih", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "cover": "software-craft.webp", "favorite": true},
     {"label": "Clean Craftsmanship", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer", "Craft en général", "TDD"], "lang": "en", "cover": "clean-craftsmanship.webp"},
-    {"label": "Clean Code", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer", "Craft en général", "Refactoring"], "lang": "en", "cover": "clean-code.webp", "favorite": true},
+    {"label": "Clean Code", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "lang": "en", "cover": "clean-code.webp", "favorite": true},
     {"label": "The Software Craftsman: Professionalism, Pragmatism, Pride", "author": "Sandro Mancuso", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "lang": "en", "cover": "the-software-craftsman.webp"},
     {"label": "Domain-Driven Design: Tackling Complexity in the Heart of Software", "author": "Eric Evans", "type": "Livre", "themes": ["DDD"], "lang": "en", "cover": "domain-driven-design.webp"},
     {"label": "Domain-Driven Design Distilled", "author": "Vaughn Vernon", "type": "Livre", "themes": ["Pour commencer", "DDD"], "lang": "en", "cover": "domain-driven-design-distilled.webp", "favorite": true},
@@ -14,6 +14,7 @@
     {"label": "Clean Architecture", "author": "Robert C. Martin", "type": "Livre", "themes": ["Architecture"], "lang": "en", "cover": "clean-architecture.webp", "favorite": true},
     {"label": "Clean Agile", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général"], "lang": "en", "cover": "clean-agile.webp"},
     {"label": "The Clean Coder", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général"], "lang": "en", "cover": "clean-coder.webp"},
+    {"label": "Refactoring: Improving the Design of Existing Code", "author": "Martin Fowler", "type": "Livre", "themes": ["Refactoring"], "lang": "en", "cover": "refactoring.webp"},
 
     {"label": "Y'en a marre du software craftsmanship !", "author": "Julien Topçu et Yann Danot", "type": "Conférence", "themes": ["Craft en général"], "url": "https://www.youtube.com/watch?v=KpQ-t9wWU3k", "cover": "y-en-a-marre-du.webp", "minutes": 95},
     {"label": "Un développeur sous couverture parmi les utilisateurs", "author": "Aurélien Boudoux", "type": "Conférence", "themes": ["Produit et organisation"], "url": "https://youtu.be/C-zaS_5sGz0", "cover": "un-developpeur-sous-couverture-parmi.webp", "minutes": 45},
