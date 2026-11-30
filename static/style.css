@@ -489,18 +489,6 @@ header.reader {
   line-height: 1.25;
 }
 
-.repos .version {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 0 8px;
-  background: var(--ink);
-  color: var(--card);
-  border-radius: 4px;
-  font-family: "Alata", system-ui, sans-serif;
-  font-size: 13px;
-  vertical-align: 3px;
-}
-
 .link-cards h3 a {
   text-decoration: none;
 }
