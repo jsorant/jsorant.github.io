@@ -94,6 +94,21 @@ def show_date(text, lang="fr"):
     return f"{(MONTHS_EN if lang == 'en' else MONTHS)[month - 1]} {year}"
 
 
+def webp_size(path):
+    """La largeur et la hauteur d'une image WebP, lues dans son en-tête."""
+    with open(path, "rb") as f:
+        head = f.read(30)
+    kind = head[12:16]
+    if kind == b"VP8 ":
+        return int.from_bytes(head[26:28], "little") & 0x3FFF, int.from_bytes(head[28:30], "little") & 0x3FFF
+    if kind == b"VP8L":
+        bits = int.from_bytes(head[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    if kind == b"VP8X":
+        return int.from_bytes(head[24:27], "little") + 1, int.from_bytes(head[27:30], "little") + 1
+    sys.exit(f"{path} : image WebP illisible.")
+
+
 def reading_order(comic):
     return month_year(comic["published"]), comic.get("rank", 0), comic["slug"]
 
@@ -336,7 +351,11 @@ class Site:
         for resource in sorted(page["resources"], key=lambda r: not r.get("favorite")):
             label = f'<a href="{esc(resource["url"])}">{esc(resource["label"])}</a>' if resource.get("url") else esc(resource["label"])
             lang = resource.get("lang", "fr")
-            cover = f'<img src="/covers/{esc(resource["cover"])}" width="96" height="128" alt="" loading="lazy">' if resource.get("cover") else ""
+            cover = ""
+            if resource.get("cover"):
+                width, height = webp_size(f"{HERE}/static/covers/{resource['cover']}")
+                shape = ' class="square"' if width == height else ' class="wide"' if width > height else ""
+                cover = f'<img src="/covers/{esc(resource["cover"])}" width="{width}" height="{height}"{shape} alt="" loading="lazy">'
             facts = [esc(resource["author"])] if resource.get("author") else []
             if resource.get("minutes"):
                 hours, minutes = divmod(resource["minutes"], 60)
