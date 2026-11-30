@@ -2,7 +2,7 @@
   "title": "Ressources",
   "intro": "Les livres, conférences, podcasts et sites web qui m'ont aidé à progresser.",
   "types": ["Livre", "Conférence", "Chaîne YouTube", "Podcast", "Site web"],
-  "themes": ["Pour commencer", "Craft en général", "TDD", "BDD/ATDD", "Tests", "Refactoring", "Design patterns", "Legacy", "DDD", "FP", "Architecture", "API REST", "Produit et organisation", "Sécurité", "Fun"],
+  "themes": ["Pour commencer", "Craft en général", "TDD", "BDD/ATDD", "Tests", "Refactoring", "Design patterns", "Legacy", "DDD", "FP", "Architecture", "API REST", "Produit et organisation", "Sécurité", "Code retreat", "Fun"],
   "resources": [
     {"label": "Software Craft", "author": "Cyrille Martraire, Arnaud Thiéfaine, Dorra Bartaguiz, Fabien Hiegel, Houssam Fakih", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "cover": "software-craft.webp", "favorite": true},
     {"label": "Clean Craftsmanship", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer", "Craft en général", "TDD"], "lang": "en", "cover": "clean-craftsmanship.webp"},
@@ -48,6 +48,8 @@
 
     {"label": "PunkinDev", "type": "Podcast", "themes": ["Craft en général"], "url": "https://podcast.ausha.co/punkindev", "cover": "punkindev.webp"},
     {"label": "Artisan Développeur", "type": "Podcast", "themes": ["Craft en général"], "url": "https://artisandeveloppeur.fr/podcast/", "cover": "artisan.webp"},
-    {"label": "Refactoring.Guru", "type": "Site web", "themes": ["Refactoring", "Design patterns"], "lang": "en", "url": "https://refactoring.guru/", "cover": "refactoring-guru.webp"}
+    {"label": "Refactoring.Guru", "type": "Site web", "themes": ["Refactoring", "Design patterns"], "lang": "en", "url": "https://refactoring.guru/", "cover": "refactoring-guru.webp"},
+    {"label": "Shodo Nantes Code Retreat", "type": "Site web", "themes": ["Code retreat"], "url": "https://shodo-nantes.github.io/code-retreat/", "cover": "shodo-code-retreat.webp"},
+    {"label": "CodeRetreat.org", "type": "Site web", "themes": ["Code retreat"], "lang": "en", "url": "https://www.coderetreat.org/", "cover": "coderetreat.webp"}
   ]
 }
