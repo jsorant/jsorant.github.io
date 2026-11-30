@@ -15,6 +15,8 @@
     {"label": "Clean Agile", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général"], "lang": "en", "cover": "clean-agile.webp"},
     {"label": "The Clean Coder", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général"], "lang": "en", "cover": "clean-coder.webp"},
     {"label": "Refactoring: Improving the Design of Existing Code", "author": "Martin Fowler", "type": "Livre", "themes": ["Refactoring"], "lang": "en", "cover": "refactoring.webp"},
+    {"label": "Itérations Product(ives)", "author": "Colin Damon", "type": "Livre", "themes": ["Craft en général", "TDD"], "cover": "iterations-productives.webp"},
+    {"label": "System Design Interview: An Insider's Guide", "author": "Alex Xu", "type": "Livre", "themes": ["Architecture"], "lang": "en", "cover": "system-design-interview.webp"},
 
     {"label": "Y'en a marre du software craftsmanship !", "author": "Julien Topçu et Yann Danot", "type": "Conférence", "themes": ["Craft en général"], "url": "https://www.youtube.com/watch?v=KpQ-t9wWU3k", "cover": "y-en-a-marre-du.webp", "minutes": 95},
     {"label": "Un développeur sous couverture parmi les utilisateurs", "author": "Aurélien Boudoux", "type": "Conférence", "themes": ["Produit et organisation"], "url": "https://youtu.be/C-zaS_5sGz0", "cover": "un-developpeur-sous-couverture-parmi.webp", "minutes": 45},
