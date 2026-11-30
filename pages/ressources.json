@@ -2,20 +2,20 @@
   "title": "Ressources",
   "intro": "Les livres, conférences et podcasts qui m'ont aidé à progresser.",
   "types": ["Livre", "Conférence", "Chaîne YouTube", "Podcast"],
-  "themes": ["Pour commencer", "TDD", "Tests", "Refactoring", "Legacy", "DDD", "Architecture", "API REST", "Produit et organisation", "Sécurité"],
+  "themes": ["Pour commencer", "Craft en général", "TDD", "Tests", "Refactoring", "Legacy", "DDD", "Architecture", "API REST", "Produit et organisation", "Sécurité"],
   "resources": [
-    {"label": "Software Craft", "author": "Cyrille Martraire, Arnaud Thiéfaine, Dorra Bartaguiz, Fabien Hiegel, Houssam Fakih", "type": "Livre", "themes": ["Pour commencer"], "cover": "software-craft.webp"},
-    {"label": "Clean Craftsmanship", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer"], "lang": "en", "cover": "clean-craftsmanship.webp"},
-    {"label": "Clean Code", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer"], "lang": "en", "cover": "clean-code.webp"},
-    {"label": "The Software Craftsman: Professionalism, Pragmatism, Pride", "author": "Sandro Mancuso", "type": "Livre", "themes": ["Pour commencer"], "lang": "en", "cover": "the-software-craftsman.webp"},
+    {"label": "Software Craft", "author": "Cyrille Martraire, Arnaud Thiéfaine, Dorra Bartaguiz, Fabien Hiegel, Houssam Fakih", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "cover": "software-craft.webp"},
+    {"label": "Clean Craftsmanship", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "lang": "en", "cover": "clean-craftsmanship.webp"},
+    {"label": "Clean Code", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "lang": "en", "cover": "clean-code.webp"},
+    {"label": "The Software Craftsman: Professionalism, Pragmatism, Pride", "author": "Sandro Mancuso", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "lang": "en", "cover": "the-software-craftsman.webp"},
     {"label": "Domain-Driven Design: Tackling Complexity in the Heart of Software", "author": "Eric Evans", "type": "Livre", "themes": ["DDD"], "lang": "en", "cover": "domain-driven-design.webp"},
     {"label": "Domain-Driven Design Distilled", "author": "Vaughn Vernon", "type": "Livre", "themes": ["Pour commencer", "DDD"], "lang": "en", "cover": "domain-driven-design-distilled.webp"},
     {"label": "Domain Modeling Made Functional", "author": "Scott Wlaschin", "type": "Livre", "themes": ["DDD"], "lang": "en", "cover": "domain-modeling-made-functional.webp"},
     {"label": "Clean Architecture", "author": "Robert C. Martin", "type": "Livre", "themes": ["Architecture"], "lang": "en", "cover": "clean-architecture.webp"},
-    {"label": "Clean Agile", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer"], "lang": "en", "cover": "clean-agile.webp"},
-    {"label": "The Clean Coder", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer"], "lang": "en", "cover": "clean-coder.webp"},
+    {"label": "Clean Agile", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général"], "lang": "en", "cover": "clean-agile.webp"},
+    {"label": "The Clean Coder", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général"], "lang": "en", "cover": "clean-coder.webp"},
 
-    {"label": "Y'en a marre du software craftsmanship !", "author": "Julien Topçu et Yann Danot", "type": "Conférence", "themes": ["Pour commencer"], "url": "https://www.youtube.com/watch?v=KpQ-t9wWU3k"},
+    {"label": "Y'en a marre du software craftsmanship !", "author": "Julien Topçu et Yann Danot", "type": "Conférence", "themes": ["Craft en général"], "url": "https://www.youtube.com/watch?v=KpQ-t9wWU3k"},
     {"label": "Un développeur sous couverture parmi les utilisateurs", "author": "Aurélien Boudoux", "type": "Conférence", "themes": ["Produit et organisation"], "url": "https://youtu.be/C-zaS_5sGz0"},
     {"label": "Survivre dans le no man's land des utilisateurs", "author": "Aurélien Boudoux", "type": "Conférence", "themes": ["Produit et organisation"], "url": "https://youtu.be/wj6XbVrBfy0"},
     {"label": "Conway's Law: When Best Practices Are Not Enough", "author": "Julien Topçu", "type": "Conférence", "themes": ["Produit et organisation"], "lang": "en", "url": "https://youtu.be/si2amEqforU"},
@@ -37,12 +37,12 @@
     {"label": "OAuth 2.1 explained simply (even if you are not a developer)!", "author": "Julien Topçu", "type": "Conférence", "themes": ["Sécurité"], "lang": "en", "url": "https://youtu.be/4ZzRCHFBpPM"},
     {"label": "OAuth 2.1 expliqué simplement (même si tu n'es pas dev) !", "author": "Julien Topçu", "type": "Conférence", "themes": ["Sécurité"], "url": "https://youtu.be/YdShQveywpo"},
 
-    {"label": "CodeOpinion", "type": "Chaîne YouTube", "themes": ["Pour commencer"], "lang": "en", "url": "https://www.youtube.com/@CodeOpinion"},
-    {"label": "BreizhCamp", "type": "Chaîne YouTube", "themes": ["Pour commencer"], "url": "https://www.youtube.com/@BreizhCamp/videos"},
-    {"label": "Devoxx FR", "type": "Chaîne YouTube", "themes": ["Pour commencer"], "url": "https://www.youtube.com/@DevoxxFRvideos"},
-    {"label": "Devoxx", "type": "Chaîne YouTube", "themes": ["Pour commencer"], "lang": "en", "url": "https://www.youtube.com/@DevoxxForever"},
+    {"label": "CodeOpinion", "type": "Chaîne YouTube", "themes": ["Craft en général"], "lang": "en", "url": "https://www.youtube.com/@CodeOpinion"},
+    {"label": "BreizhCamp", "type": "Chaîne YouTube", "themes": ["Craft en général"], "url": "https://www.youtube.com/@BreizhCamp/videos"},
+    {"label": "Devoxx FR", "type": "Chaîne YouTube", "themes": ["Craft en général"], "url": "https://www.youtube.com/@DevoxxFRvideos"},
+    {"label": "Devoxx", "type": "Chaîne YouTube", "themes": ["Craft en général"], "lang": "en", "url": "https://www.youtube.com/@DevoxxForever"},
 
-    {"label": "PunkinDev", "type": "Podcast", "themes": ["Pour commencer"], "url": "https://podcast.ausha.co/punkindev"},
-    {"label": "Artisan Développeur", "type": "Podcast", "themes": ["Pour commencer"], "url": "https://artisandeveloppeur.fr/podcast/"}
+    {"label": "PunkinDev", "type": "Podcast", "themes": ["Craft en général"], "url": "https://podcast.ausha.co/punkindev"},
+    {"label": "Artisan Développeur", "type": "Podcast", "themes": ["Craft en général"], "url": "https://artisandeveloppeur.fr/podcast/"}
   ]
 }
