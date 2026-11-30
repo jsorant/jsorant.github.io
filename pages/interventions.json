@@ -6,6 +6,7 @@
       "title": "Talks",
       "layout": "talks",
       "items": [
+        {"label": "La veille, construire son expertise au quotidien", "cover": "talk-veille.webp", "note": "Pourquoi apprendre en continu, et comment en faire une routine : sourcer, traiter et valoriser ses ressources, avec mon retour d'expérience (livres, talks, meetups, katas)."},
         {"label": "J'écris des tests sans pleurer maintenant", "url": "https://github.com/jsorant/talk-j-ecris-des-tests-sans-pleurer-maintenant", "video": "https://www.youtube.com/watch?v=2S9TxoTE8BA", "cover": "talk-tests-sans-pleurer.webp", "note": "Des tests fragiles, lents ou illisibles ? Tester des comportements plutôt que l'implémentation, choisir une architecture testable et soigner ses tests autant que le code de prod."},
         {"label": "Initiation au Craft", "cover": "talk-initiation-craft.webp", "note": "Du cycle en V à l'agilité, puis au Software Craftsmanship : pourquoi la qualité compte, et les pratiques pour la tenir (tests, refactoring, clean code, TDD)."},
         {"label": "Initiation à la cryptographie", "cover": "talk-initiation-cryptographie.webp", "note": "Hash, HMAC, chiffrement symétrique et asymétrique, signature : les bases pour assurer intégrité, authenticité et confidentialité, et où on les croise (HTTPS, JWT, certificats)."}
