@@ -1,6 +1,6 @@
 {
   "title": "Katas",
-  "intro": "Des catalogues de katas et des projets prêts à l'emploi pour s'entraîner.",
+  "intro": "Des catalogues de katas, des contraintes pour corser l'exercice et des projets prêts à l'emploi pour s'entraîner.",
   "groups": [
     {
       "title": "Catalogues",
@@ -8,6 +8,14 @@
       "items": [
         {"label": "Coding Dojo", "url": "https://codingdojo.org/kata/", "icon": "codingdojo.webp"},
         {"label": "Kata-Log", "url": "https://kata-log.rocks/", "color": "#00d1b2"}
+      ]
+    },
+    {
+      "title": "Contraintes",
+      "layout": "cards",
+      "items": [
+        {"label": "Coderetreat", "url": "https://www.coderetreat.org/facilitators/constraints/", "icon": "coderetreat.webp"},
+        {"label": "Shodo Code Retreat", "url": "https://shodo-nantes.github.io/code-retreat/constraints/", "icon": "shodo-code-retreat.webp"}
       ]
     },
     {
