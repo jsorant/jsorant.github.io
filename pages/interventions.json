@@ -4,16 +4,18 @@
   "groups": [
     {
       "title": "Talks",
+      "layout": "talks",
       "items": [
-        {"label": "Initiation à la cryptographie"},
-        {"label": "Initiation au Craft"},
-        {"label": "J'écris des tests sans pleurer maintenant", "url": "https://github.com/jsorant/talk-j-ecris-des-tests-sans-pleurer-maintenant", "note": "[Voir la vidéo](https://www.youtube.com/watch?v=2S9TxoTE8BA)"}
+        {"label": "J'écris des tests sans pleurer maintenant", "url": "https://github.com/jsorant/talk-j-ecris-des-tests-sans-pleurer-maintenant", "video": "https://www.youtube.com/watch?v=2S9TxoTE8BA", "icon": "micro.svg"},
+        {"label": "Initiation au Craft", "icon": "micro.svg"},
+        {"label": "Initiation à la cryptographie", "icon": "micro.svg"}
       ]
     },
     {
       "title": "Ateliers",
+      "layout": "talks",
       "items": [
-        {"label": "Reprendre la main sur mon backend Node", "url": "https://github.com/jsorant/kata-refacto-backend-node", "note": "Testing et refactoring"}
+        {"label": "Reprendre la main sur mon backend Node", "url": "https://github.com/jsorant/kata-refacto-backend-node", "note": "Testing et refactoring", "icon": "atelier.svg"}
       ]
     }
   ]

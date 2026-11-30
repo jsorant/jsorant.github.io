@@ -309,20 +309,21 @@ class Site:
 
         Le titre d'un groupe porte une ancre (« Ateliers » → `#ateliers`), pour y lier directement.
         Son `layout` choisit la forme : `list` (par défaut), `cards` (des cartes avec le domaine du lien)
-        ou `repos` (une ligne par dépôt GitHub, avec sa commande `git clone` à copier). Dans `cards` et `repos`,
+        `repos` (une ligne par dépôt GitHub, avec sa commande `git clone` à copier) ou `talks` (une fiche par talk
+        ou atelier, avec un bouton vers son `url` et un vers sa `video`). Dans `cards`, `repos` et `talks`,
         un élément peut avoir une `icon`, une image de `static/icons/` ; sans elle, son initiale la remplace,
         dans la `color` de l'élément s'il en a une (une couleur CSS, `#00d1b2`)."""
         groups = []
         copy = False
         for group in page["groups"]:
             layout = group.get("layout", "list")
-            if layout not in ("list", "cards", "repos"):
-                sys.exit(f"{name}.json, groupe « {group.get('title', '')} » : `layout` inconnu ({layout}). Attendu : list, cards ou repos.")
+            if layout not in ("list", "cards", "repos", "talks"):
+                sys.exit(f"{name}.json, groupe « {group.get('title', '')} » : `layout` inconnu ({layout}). Attendu : list, cards, repos ou talks.")
             items = []
             for item in group["items"]:
                 if item.get("icon") and not os.path.exists(f"{HERE}/static/icons/{item['icon']}"):
                     sys.exit(f"{name}.json, « {item['label']} » : icône static/icons/{item['icon']} introuvable.")
-                if layout != "list" and not item.get("url"):
+                if layout in ("cards", "repos") and not item.get("url"):
                     sys.exit(f"{name}.json, « {item['label']} » : une `url` est obligatoire dans un groupe `{layout}`.")
                 if layout == "list":
                     label = f'<a href="{esc(item["url"])}">{esc(item["label"])}</a>' if item.get("url") else esc(item["label"])
@@ -330,7 +331,18 @@ class Site:
                     continue
                 # Une icône de static/icons/, ou à défaut l'initiale du libellé.
                 icon = f'<img src="/icons/{esc(item["icon"])}" width="40" height="40" alt="">' if item.get("icon") else f'<span class="initial" aria-hidden="true"{f' style="color: {esc(item["color"])}"' if item.get("color") else ""}>{esc(item["label"][0])}</span>'
-                if layout == "cards":
+                if layout == "talks":
+                    buttons = []
+                    if item.get("url"):
+                        github = item["url"].startswith("https://github.com/")
+                        logo = f'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="{ICONS["github"]}"/></svg>' if github else ""
+                        buttons.append(f'<a class="button quiet" href="{esc(item["url"])}">{logo}{"Voir sur GitHub" if github else "Voir le site"}</a>')
+                    if item.get("video"):
+                        buttons.append(f'<a class="button" href="{esc(item["video"])}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Voir la vidéo</a>')
+                    note = f"<p>{rich(item['note'])}</p>" if item.get("note") else ""
+                    actions = f'<p class="actions">{"".join(buttons)}</p>' if buttons else ""
+                    items.append(f'<li>{icon}<div><h3>{esc(item["label"])}</h3>{note}{actions}</div></li>')
+                elif layout == "cards":
                     host = urlparse(item["url"]).netloc.removeprefix("www.")
                     facts = f"{esc(host)}{f' · {rich(item["note"])}' if item.get('note') else ''}"
                     items.append(f'<li>{icon}<div><h3><a href="{esc(item["url"])}">{esc(item["label"])}</a></h3><p>{facts}</p></div></li>')
@@ -343,7 +355,7 @@ class Site:
                     github = f'<a class="github" href="{esc(item["url"])}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="{ICONS["github"]}"/></svg>Voir sur GitHub</a>'
                     items.append(f'<li>{icon}<div class="repo"><h3>{esc(item["label"])}</h3>{note}{github}<div class="clone"><code>{esc(clone)}</code><button type="button" class="copy" data-copy="{esc(clone)}" hidden>Copier</button></div></div></li>')
             heading = f'<h2 id="{slug(group["title"])}">{esc(group["title"])}</h2>' if group.get("title") else ""
-            kind = {"list": "links", "cards": "link-cards", "repos": "repos"}[layout]
+            kind = {"list": "links", "cards": "link-cards", "repos": "repos", "talks": "talks"}[layout]
             groups.append(f'<section>{heading}<ul class="{kind}">{"".join(items)}</ul></section>')
         body = f"""<header>
 <h1>{esc(page['title'])}</h1>
