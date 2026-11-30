@@ -15,7 +15,7 @@
     {"label": "Clean Agile", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général"], "lang": "en", "cover": "clean-agile.webp"},
     {"label": "The Clean Coder", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général", "TDD"], "lang": "en", "cover": "clean-coder.webp"},
     {"label": "Refactoring: Improving the Design of Existing Code", "author": "Martin Fowler", "type": "Livre", "themes": ["Refactoring"], "lang": "en", "cover": "refactoring.webp"},
-    {"label": "Design Patterns: Elements of Reusable Object-Oriented Software", "author": "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides", "type": "Livre", "themes": ["Design patterns"], "lang": "en", "cover": "design-patterns.webp"},
+    {"label": "Head First Design Patterns (2nd Edition)", "author": "Eric Freeman, Elisabeth Robson", "type": "Livre", "themes": ["Design patterns"], "lang": "en", "cover": "head-first-design-patterns.webp"},
     {"label": "Itérations Product(ives)", "author": "Colin Damon", "type": "Livre", "themes": ["Craft en général", "TDD"], "cover": "iterations-productives.webp"},
     {"label": "System Design Interview: An Insider's Guide", "author": "Alex Xu", "type": "Livre", "themes": ["Architecture"], "lang": "en", "cover": "system-design-interview.webp"},
     {"label": "Test-Driven Development: By Example", "author": "Kent Beck", "type": "Livre", "themes": ["TDD"], "lang": "en", "cover": "tdd-by-example.webp"},
