@@ -11,6 +11,14 @@
       ]
     },
     {
+      "title": "Contraintes",
+      "layout": "cards",
+      "items": [
+        {"label": "Coderetreat", "url": "https://www.coderetreat.org/facilitators/constraints/", "icon": "coderetreat.webp"},
+        {"label": "Shodo Code Retreat", "url": "https://shodo-nantes.github.io/code-retreat/constraints/", "icon": "shodo-code-retreat.webp"}
+      ]
+    },
+    {
       "title": "Boilerplates",
       "layout": "repos",
       "items": [
