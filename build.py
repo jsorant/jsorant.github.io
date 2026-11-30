@@ -354,7 +354,7 @@ class Site:
             cover = ""
             if resource.get("cover"):
                 width, height = webp_size(f"{HERE}/static/covers/{resource['cover']}")
-                shape = ' class="square"' if width == height else ' class="wide"' if width > height else ""
+                shape = ' class="wide"' if width > height else ""
                 cover = f'<img src="/covers/{esc(resource["cover"])}" width="{width}" height="{height}"{shape} alt="" loading="lazy">'
             facts = [esc(resource["author"])] if resource.get("author") else []
             if resource.get("minutes"):
