@@ -1,0 +1,45 @@
+{
+  "title": "Ressources",
+  "intro": "Les livres, conférences et podcasts qui m'ont aidé à progresser.",
+  "types": ["Livre", "Conférence", "Chaîne YouTube", "Podcast"],
+  "themes": ["Pour commencer", "Craft en général", "TDD", "Tests", "Refactoring", "Legacy", "DDD", "Architecture", "API REST", "Produit et organisation", "Sécurité", "Fun"],
+  "resources": [
+    {"label": "Software Craft", "author": "Cyrille Martraire, Arnaud Thiéfaine, Dorra Bartaguiz, Fabien Hiegel, Houssam Fakih", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "cover": "software-craft.webp", "favorite": true},
+    {"label": "Clean Craftsmanship", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer", "Craft en général", "TDD"], "lang": "en", "cover": "clean-craftsmanship.webp"},
+    {"label": "Clean Code", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer", "Craft en général", "Refactoring"], "lang": "en", "cover": "clean-code.webp", "favorite": true},
+    {"label": "The Software Craftsman: Professionalism, Pragmatism, Pride", "author": "Sandro Mancuso", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "lang": "en", "cover": "the-software-craftsman.webp"},
+    {"label": "Domain-Driven Design: Tackling Complexity in the Heart of Software", "author": "Eric Evans", "type": "Livre", "themes": ["DDD"], "lang": "en", "cover": "domain-driven-design.webp"},
+    {"label": "Domain-Driven Design Distilled", "author": "Vaughn Vernon", "type": "Livre", "themes": ["Pour commencer", "DDD"], "lang": "en", "cover": "domain-driven-design-distilled.webp", "favorite": true},
+    {"label": "Domain Modeling Made Functional", "author": "Scott Wlaschin", "type": "Livre", "themes": ["DDD"], "lang": "en", "cover": "domain-modeling-made-functional.webp"},
+    {"label": "Clean Architecture", "author": "Robert C. Martin", "type": "Livre", "themes": ["Architecture"], "lang": "en", "cover": "clean-architecture.webp", "favorite": true},
+    {"label": "Clean Agile", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général"], "lang": "en", "cover": "clean-agile.webp"},
+    {"label": "The Clean Coder", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général"], "lang": "en", "cover": "clean-coder.webp"},
+
+    {"label": "Y'en a marre du software craftsmanship !", "author": "Julien Topçu et Yann Danot", "type": "Conférence", "themes": ["Craft en général"], "url": "https://www.youtube.com/watch?v=KpQ-t9wWU3k", "minutes": 95},
+    {"label": "Un développeur sous couverture parmi les utilisateurs", "author": "Aurélien Boudoux", "type": "Conférence", "themes": ["Produit et organisation"], "url": "https://youtu.be/C-zaS_5sGz0", "minutes": 45},
+    {"label": "Survivre dans le no man's land des utilisateurs", "author": "Aurélien Boudoux", "type": "Conférence", "themes": ["Produit et organisation"], "url": "https://youtu.be/wj6XbVrBfy0", "minutes": 35},
+    {"label": "Loi de Conway : lorsque votre conception produit se fâche avec votre organisation", "author": "Julien Topçu", "type": "Conférence", "themes": ["Produit et organisation", "Architecture"], "url": "https://youtu.be/GyWUN27Ercg", "alternate": {"lang": "en", "label": "Conway's Law: When Best Practices Are Not Enough", "url": "https://youtu.be/si2amEqforU"}, "minutes": 55},
+    {"label": "Model Mitosis : ne plus se tromper entre les microservices et le monolithe", "author": "Julien Topçu et Josian Chevalier", "type": "Conférence", "themes": ["DDD", "Architecture"], "url": "https://youtu.be/w8tEZvgCIyc", "alternate": {"lang": "en", "label": "Model Mitosis: dealing with model tensions", "url": "https://youtu.be/VO6BSb52K5g"}, "minutes": 45},
+    {"label": "Architecturoplastie hexagonale d'un backend Node.js", "author": "Jordan Nourry, Adrien Joly, Julien Topçu", "type": "Conférence", "themes": ["Architecture", "Refactoring", "Legacy"], "url": "https://youtu.be/r2XMwAUqZBA", "minutes": 165},
+    {"label": "Architecture hexagonale : gestion complexité logicielle et dette technique", "author": "Julien Topçu", "type": "Conférence", "themes": ["Architecture"], "url": "https://youtu.be/dtP-tTHjckE", "minutes": 60},
+    {"label": "L'architecture hexagonale par la pratique, le live coding qui rendra vos applications plus pérennes", "author": "Julien Topçu", "type": "Conférence", "themes": ["Architecture"], "url": "https://youtu.be/xUlUEQL7i2E", "minutes": 60},
+    {"label": "Crafting Domain-Driven Designed REST APIs", "author": "Julien Topçu", "type": "Conférence", "themes": ["API REST", "DDD"], "lang": "en", "url": "https://youtu.be/x3Bf25altb4", "minutes": 55},
+    {"label": "REST next level : écrire des API web orientées métier", "author": "Julien Topçu", "type": "Conférence", "themes": ["API REST", "DDD"], "url": "https://youtu.be/7qqzqse1hgc", "minutes": 45},
+    {"label": "Un démarrage TDD accéléré !", "author": "Cédric Magne", "type": "Conférence", "themes": ["TDD"], "url": "https://youtu.be/nuVLzEhAP-g", "minutes": 45},
+    {"label": "Le TDD : du kata à la production", "author": "Maxime Dezette", "type": "Conférence", "themes": ["TDD"], "url": "https://www.youtube.com/watch?v=QSs7lt9WGIU", "minutes": 45},
+    {"label": "Une architecture pour tester votre frontend", "author": "Alexia Souvane", "type": "Conférence", "themes": ["Tests", "Architecture"], "url": "https://www.youtube.com/watch?v=9wrfBxrhb5g", "minutes": 40},
+    {"label": "Always-Green Refactoring : retravailler sa codebase en douceur", "author": "Thomas Carpaye, Mohammed Lamzira", "type": "Conférence", "themes": ["Refactoring", "Legacy"], "url": "https://youtu.be/_7OwV4apwUA", "minutes": 55},
+    {"label": "Restez zen en codant ! (Trucs et astuces)", "author": "Léa Coston et Matthieu Sauboua-Beneluz", "type": "Conférence", "themes": ["Refactoring", "Craft en général"], "url": "https://www.youtube.com/watch?v=bhlsItr5NMQ&t=9s", "minutes": 35},
+    {"label": "À fond les manettes", "author": "Gaspard Pointeau", "type": "Conférence", "themes": ["Refactoring", "Fun"], "url": "https://www.youtube.com/watch?v=ji_F3jWLO5I&t=1361s", "minutes": 45},
+    {"label": "3P pour sortir du legacy", "author": "Johan Martinsson", "type": "Conférence", "themes": ["Legacy", "Refactoring"], "url": "https://youtu.be/jOK4qtbIdTY", "minutes": 60},
+    {"label": "OAuth 2.1 expliqué simplement (même si tu n'es pas dev) !", "author": "Julien Topçu", "type": "Conférence", "themes": ["Sécurité"], "url": "https://youtu.be/YdShQveywpo", "alternate": {"lang": "en", "label": "OAuth 2.1 explained simply (even if you are not a developer)!", "url": "https://youtu.be/4ZzRCHFBpPM"}, "minutes": 45},
+
+    {"label": "CodeOpinion", "type": "Chaîne YouTube", "themes": ["Architecture", "DDD"], "lang": "en", "url": "https://www.youtube.com/@CodeOpinion"},
+    {"label": "BreizhCamp", "type": "Chaîne YouTube", "themes": ["Craft en général"], "url": "https://www.youtube.com/@BreizhCamp/videos"},
+    {"label": "Devoxx FR", "type": "Chaîne YouTube", "themes": ["Craft en général"], "url": "https://www.youtube.com/@DevoxxFRvideos"},
+    {"label": "Devoxx", "type": "Chaîne YouTube", "themes": ["Craft en général"], "lang": "en", "url": "https://www.youtube.com/@DevoxxForever"},
+
+    {"label": "PunkinDev", "type": "Podcast", "themes": ["Craft en général"], "url": "https://podcast.ausha.co/punkindev"},
+    {"label": "Artisan Développeur", "type": "Podcast", "themes": ["Craft en général"], "url": "https://artisandeveloppeur.fr/podcast/"}
+  ]
+}

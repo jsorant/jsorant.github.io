@@ -6,7 +6,8 @@ Le script ne dépend que de la bibliothèque standard. Il lit :
 
     site.json                        le nom du site, l'accueil (où `[libellé](url)` fait un lien), les liens (et leur icône dans la navigation)
     comics/<thème>/<slug>/meta.json  une BD : titre, thème, série, dates, éditions
-    pages/<nom>.json                 une section faite de listes de liens (ateliers, livres…)
+    pages/<nom>.json                 une section faite de listes de liens (ateliers, katas…),
+                                     ou de ressources filtrables par thème et par type si elle a `resources`
     static/                          la feuille de style, la police, les images du site
 
 et écrit le site complet dans le dossier de sortie : les pages HTML, puis une copie de
@@ -19,6 +20,7 @@ import os
 import re
 import shutil
 import sys
+import unicodedata
 from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,6 +45,7 @@ LABELS = {
 # Les éditions mises en ligne. Les autres restent dans comics/ sans être publiées.
 PUBLISHED = ["fr"]
 OTHER_LANGUAGE = {"fr": "Lire en français", "en": "Read in English"}
+OTHER_LANGUAGE_VERSION = {"fr": "En français", "en": "En anglais"}
 ICONS = {
     "github": "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
     "linkedin": "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
@@ -70,6 +73,12 @@ def highlight(title):
 def plain(text):
     """Le même texte sans ses liens, pour les descriptions."""
     return LINK.sub(lambda m: m[1], text)
+
+
+def slug(text):
+    """« API REST » → « api-rest », « Sécurité » → « securite » : une étiquette dans une adresse."""
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
 
 def month_year(text):
@@ -299,6 +308,65 @@ class Site:
 </main>"""
         self.write(f"/{name}/", "fr", page["title"], page["intro"], body)
 
+    def resources_page(self, name, page):
+        """Une section de ressources filtrables : `types`, `themes`, puis `resources`
+        (`label`, `type`, `themes`, et au choix `url`, `author`, `lang`, `cover`, une image de `static/covers/`,
+        `minutes`, la durée d'un talk, `favorite`, un coup de cœur affiché en tête,
+        et `alternate`, la même ressource dans une autre langue : `lang`, `label`, `url`).
+
+        Chaque ressource porte ses étiquettes ; `static/filters.js` ajoute les filtres. Sans JavaScript, tout reste affiché."""
+        for resource in page["resources"]:
+            unknown = [resource["type"]] if resource["type"] not in page["types"] else []
+            unknown += [t for t in resource["themes"] if t not in page["themes"]]
+            if unknown:
+                sys.exit(f"{name}.json, « {resource['label']} » : type ou thème inconnu ({', '.join(unknown)}). Les déclarer dans `types` ou `themes`.")
+            if resource.get("cover") and not os.path.exists(f"{HERE}/static/covers/{resource['cover']}"):
+                sys.exit(f"{name}.json, « {resource['label']} » : couverture static/covers/{resource['cover']} introuvable.")
+
+        def chips(kind, names):
+            used = [n for n in names if any(n == r["type"] or n in r["themes"] for r in page["resources"])]
+            buttons = "".join(f'<button type="button" data-value="{slug(n)}">{esc(n)}</button>' for n in used)
+            title = "Thème" if kind == "theme" else "Type"
+            return f'<div class="filter" role="group" aria-labelledby="filter-{kind}"><span class="filter-label" id="filter-{kind}">{title}</span><div class="chips" data-filter="{kind}"><button type="button" data-value="" aria-pressed="true">Tout</button>{buttons}</div></div>'
+
+        cards = []
+        # Les coups de cœur d'abord, puis l'ordre du fichier.
+        for resource in sorted(page["resources"], key=lambda r: not r.get("favorite")):
+            label = f'<a href="{esc(resource["url"])}">{esc(resource["label"])}</a>' if resource.get("url") else esc(resource["label"])
+            lang = resource.get("lang", "fr")
+            cover = f'<img src="/covers/{esc(resource["cover"])}" width="96" height="128" alt="" loading="lazy">' if resource.get("cover") else ""
+            facts = [esc(resource["author"])] if resource.get("author") else []
+            if resource.get("minutes"):
+                hours, minutes = divmod(resource["minutes"], 60)
+                facts.append(f"{hours} h {minutes:02d}" if hours and minutes else f"{hours} h" if hours else f"{minutes} min")
+            author = f'<p>{" · ".join(facts)}</p>' if facts else ""
+            if resource.get("alternate"):
+                other = resource["alternate"]
+                author += f'<p class="alternate">{OTHER_LANGUAGE_VERSION[other["lang"]]} : <a href="{esc(other["url"])}" lang="{other["lang"]}">{esc(other["label"])}</a></p>'
+            tags = "".join(f"<li>{esc(t)}</li>" for t in resource["themes"])
+            favorite = '<li class="favorite">★ Coup de cœur</li>' if resource.get("favorite") else ""
+            cards.append(f"""<li data-type="{slug(resource['type'])}" data-themes="{' '.join(slug(t) for t in resource['themes'])}"{' class="favorite"' if resource.get('favorite') else ''}>{cover}<div>
+<h3{f' lang="{lang}"' if lang != "fr" else ''}>{label}</h3>{author}
+<ul class="tags">{favorite}<li class="type">{esc(resource['type'])}</li>{tags}{'<li class="lang">EN</li>' if lang == 'en' else ''}</ul>
+</div></li>""")
+        body = f"""<header>
+<h1>{esc(page['title'])}</h1>
+<p>{esc(page['intro'])}</p>
+</header>
+<main>
+<form class="filters" hidden>
+{chips("theme", page["themes"])}
+{chips("type", page["types"])}
+<p class="count" aria-live="polite"></p>
+</form>
+<ul class="resources">
+{chr(10).join(cards)}
+</ul>
+<p class="empty" hidden>Aucune ressource ne correspond à ce filtre. <button type="button" class="button quiet">Tout afficher</button></p>
+</main>
+<script src="/filters.js" defer></script>"""
+        self.write(f"/{name}/", "fr", page["title"], page["intro"], body)
+
     def build(self):
         shutil.rmtree(self.out, ignore_errors=True)
         shutil.copytree(f"{HERE}/static", self.out)
@@ -311,7 +379,10 @@ class Site:
             for lang in comic["editions"]:
                 self.comic(comic, lang)
         for name, page in self.pages.items():
-            self.list_page(name, page)
+            if "resources" in page:
+                self.resources_page(name, page)
+            else:
+                self.list_page(name, page)
         not_found = f"""<header>
 <h1>Page introuvable</h1>
 <p>Cette page n'existe pas ou plus. Voici les sections du site, et <a href="/">l'accueil</a>.</p>
