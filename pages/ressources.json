@@ -42,6 +42,7 @@
     {"label": "BreizhCamp", "type": "Chaîne YouTube", "themes": ["Craft en général"], "url": "https://www.youtube.com/@BreizhCamp/videos", "cover": "breizhcamp.webp"},
     {"label": "Devoxx FR", "type": "Chaîne YouTube", "themes": ["Craft en général"], "url": "https://www.youtube.com/@DevoxxFRvideos", "cover": "devoxxfr.webp"},
     {"label": "Devoxx", "type": "Chaîne YouTube", "themes": ["Craft en général"], "lang": "en", "url": "https://www.youtube.com/@DevoxxForever", "cover": "devoxx.webp"},
+    {"label": "Software Crafters Lyon", "type": "Chaîne YouTube", "themes": ["Craft en général"], "url": "https://www.youtube.com/@softwarecrafterslyon9383", "cover": "software-crafters-lyon.webp"},
 
     {"label": "PunkinDev", "type": "Podcast", "themes": ["Craft en général"], "url": "https://podcast.ausha.co/punkindev", "cover": "punkindev.webp"},
     {"label": "Artisan Développeur", "type": "Podcast", "themes": ["Craft en général"], "url": "https://artisandeveloppeur.fr/podcast/", "cover": "artisan.webp"}
