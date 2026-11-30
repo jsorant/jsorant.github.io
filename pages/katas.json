@@ -14,10 +14,10 @@
       "title": "Boilerplates",
       "layout": "repos",
       "items": [
-        {"label": "JS/TS", "url": "https://github.com/jsorant/boilerplate-kata-node-ts", "note": "Vitest et Cucumber", "icon": "typescript.svg"},
-        {"label": "C#", "url": "https://github.com/jsorant/kata-csharp", "note": "NUnit, FluentAssertions et NFluent", "icon": "csharp.svg"},
-        {"label": "Java", "url": "https://github.com/jsorant/boilerplate-kata-java", "note": "JUnit 5, AssertJ et Mockito", "icon": "java.svg"},
-        {"label": "C++", "url": "https://github.com/jsorant/boilerplate-kata-cpp", "note": "GoogleTest", "icon": "cplusplus.svg"}
+        {"label": "TypeScript 4.9", "url": "https://github.com/jsorant/boilerplate-kata-node-ts", "note": "Vitest et Cucumber", "icon": "typescript.svg"},
+        {"label": "C# 15 · .NET 11", "url": "https://github.com/jsorant/kata-csharp", "note": "xUnit, FluentAssertions et NFluent", "icon": "csharp.svg"},
+        {"label": "Java 21", "url": "https://github.com/jsorant/boilerplate-kata-java", "note": "JUnit 5, AssertJ et Mockito", "icon": "java.svg"},
+        {"label": "C++14", "url": "https://github.com/jsorant/boilerplate-kata-cpp", "note": "GoogleTest", "icon": "cplusplus.svg"}
       ]
     }
   ]
