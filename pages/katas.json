@@ -7,7 +7,7 @@
       "layout": "cards",
       "items": [
         {"label": "Coding Dojo", "url": "https://codingdojo.org/kata/", "icon": "codingdojo.webp"},
-        {"label": "Kata-Log", "url": "https://kata-log.rocks/"}
+        {"label": "Kata-Log", "url": "https://kata-log.rocks/", "color": "#00d1b2"}
       ]
     },
     {
