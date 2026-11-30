@@ -1,6 +1,6 @@
 {
   "title": "Ressources",
-  "intro": "Les livres, conférences et podcasts qui m'ont aidé à progresser.",
+  "intro": "Les livres, conférences, podcasts et sites web qui m'ont aidé à progresser.",
   "types": ["Livre", "Conférence", "Chaîne YouTube", "Podcast", "Site web"],
   "themes": ["Pour commencer", "Craft en général", "TDD", "BDD/ATDD", "Tests", "Refactoring", "Design patterns", "Legacy", "DDD", "FP", "Architecture", "API REST", "Produit et organisation", "Sécurité", "Fun"],
   "resources": [
