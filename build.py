@@ -6,7 +6,8 @@ Le script ne dépend que de la bibliothèque standard. Il lit :
 
     site.json                        le nom du site, l'accueil (où `[libellé](url)` fait un lien), les liens (et leur icône dans la navigation)
     comics/<thème>/<slug>/meta.json  une BD : titre, thème, série, dates, éditions
-    pages/<nom>.json                 une section faite de listes de liens (ateliers, livres…)
+    pages/<nom>.json                 une section faite de listes de liens (ateliers, katas…),
+                                     ou de ressources filtrables par thème et par type si elle a `resources`
     static/                          la feuille de style, la police, les images du site
 
 et écrit le site complet dans le dossier de sortie : les pages HTML, puis une copie de
@@ -19,6 +20,7 @@ import os
 import re
 import shutil
 import sys
+import unicodedata
 from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -70,6 +72,12 @@ def highlight(title):
 def plain(text):
     """Le même texte sans ses liens, pour les descriptions."""
     return LINK.sub(lambda m: m[1], text)
+
+
+def slug(text):
+    """« API REST » → « api-rest », « Sécurité » → « securite » : une étiquette dans une adresse."""
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
 
 def month_year(text):
@@ -299,6 +307,52 @@ class Site:
 </main>"""
         self.write(f"/{name}/", "fr", page["title"], page["intro"], body)
 
+    def resources_page(self, name, page):
+        """Une section de ressources filtrables : `types`, `themes`, puis `resources`
+        (`label`, `type`, `themes`, et au choix `url`, `author`, `lang`, `cover`, une image de `static/covers/`).
+
+        Chaque ressource porte ses étiquettes ; `static/filters.js` ajoute les filtres. Sans JavaScript, tout reste affiché."""
+        for resource in page["resources"]:
+            unknown = [resource["type"]] if resource["type"] not in page["types"] else []
+            unknown += [t for t in resource["themes"] if t not in page["themes"]]
+            if unknown:
+                sys.exit(f"{name}.json, « {resource['label']} » : type ou thème inconnu ({', '.join(unknown)}). Les déclarer dans `types` ou `themes`.")
+            if resource.get("cover") and not os.path.exists(f"{HERE}/static/covers/{resource['cover']}"):
+                sys.exit(f"{name}.json, « {resource['label']} » : couverture static/covers/{resource['cover']} introuvable.")
+
+        def chips(kind, names):
+            used = [n for n in names if any(n == r["type"] or n in r["themes"] for r in page["resources"])]
+            buttons = "".join(f'<button type="button" data-value="{slug(n)}">{esc(n)}</button>' for n in used)
+            return f'<div class="chips" data-filter="{kind}" role="group" aria-label="{"Thème" if kind == "theme" else "Type"}"><button type="button" data-value="" aria-pressed="true">Tout</button>{buttons}</div>'
+
+        cards = []
+        for resource in page["resources"]:
+            label = f'<a href="{esc(resource["url"])}">{esc(resource["label"])}</a>' if resource.get("url") else esc(resource["label"])
+            lang = resource.get("lang", "fr")
+            cover = f'<img src="/covers/{esc(resource["cover"])}" width="96" height="128" alt="" loading="lazy">' if resource.get("cover") else ""
+            author = f'<p>{esc(resource["author"])}</p>' if resource.get("author") else ""
+            tags = "".join(f"<li>{esc(t)}</li>" for t in resource["themes"])
+            cards.append(f"""<li data-type="{slug(resource['type'])}" data-themes="{' '.join(slug(t) for t in resource['themes'])}"{f' class="with-cover"' if cover else ''}>{cover}<div>
+<h3{f' lang="{lang}"' if lang != "fr" else ''}>{label}</h3>{author}
+<ul class="tags"><li class="type">{esc(resource['type'])}</li>{tags}{'<li class="lang">EN</li>' if lang == 'en' else ''}</ul>
+</div></li>""")
+        body = f"""<header>
+<h1>{esc(page['title'])}</h1>
+<p>{esc(page['intro'])}</p>
+</header>
+<main>
+<form class="filters" hidden>
+{chips("theme", page["themes"])}
+{chips("type", page["types"])}
+<p class="count" aria-live="polite"></p>
+</form>
+<ul class="resources">
+{chr(10).join(cards)}
+</ul>
+</main>
+<script src="/filters.js" defer></script>"""
+        self.write(f"/{name}/", "fr", page["title"], page["intro"], body)
+
     def build(self):
         shutil.rmtree(self.out, ignore_errors=True)
         shutil.copytree(f"{HERE}/static", self.out)
@@ -311,7 +365,10 @@ class Site:
             for lang in comic["editions"]:
                 self.comic(comic, lang)
         for name, page in self.pages.items():
-            self.list_page(name, page)
+            if "resources" in page:
+                self.resources_page(name, page)
+            else:
+                self.list_page(name, page)
         not_found = f"""<header>
 <h1>Page introuvable</h1>
 <p>Cette page n'existe pas ou plus. Voici les sections du site, et <a href="/">l'accueil</a>.</p>

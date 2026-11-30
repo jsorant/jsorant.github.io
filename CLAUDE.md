@@ -64,6 +64,12 @@ Le `title` d'un groupe, ainsi que l'`url` et la `note` d'un élément, sont facu
 
 Ne pas inventer de contenu : les éléments viennent de l'utilisateur ou d'une source qu'il désigne. Une bonne part existe déjà dans le README du profil, [`jsorant/jsorant`](https://github.com/jsorant/jsorant) (talks, ateliers, katas, `Readings/`, `Videos/`).
 
+### Ajouter une ressource
+
+Les ressources partagées (livres, conférences, chaînes, podcasts) sont dans `pages/ressources.json`, servi sur `/ressources/`. Chaque ressource a un `label`, un `type` et des `themes` (une liste, éventuellement vide), et au choix une `url`, un `author`, une `lang` (`"en"` affiche un badge EN ; le français est implicite) et une `cover`, une image de `static/covers/`. Les types et thèmes doivent être déclarés dans `types` et `themes` du même fichier, sinon `build.py` refuse le fichier ; un thème que personne n'utilise n'a pas de bouton. La page se filtre par thème et par type grâce à `static/filters.js`, et le filtre se partage par l'adresse (`/ressources/?theme=tdd&type=livre`). Le même format sert à toute page de `pages/` qui contient `resources`.
+
+Comme pour les autres listes, ne pas inventer de thème : les étiquettes viennent de l'utilisateur.
+
 ### Ajouter une autre forme de page
 
 Une section qui n'est pas une liste de liens (un texte long, une galerie, un agenda) demande une nouvelle méthode dans la classe `Site` de `build.py`, sur le modèle de `list_page`, appelée depuis `build()` et ajoutée à `self.sections` pour paraître dans la navigation. Toute page passe par `Site.write`, qui pose l'en-tête, la navigation, le pied de page et les balises de partage. Proposer la forme à l'utilisateur avant de l'écrire.
