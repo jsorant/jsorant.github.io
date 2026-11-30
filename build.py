@@ -310,7 +310,8 @@ class Site:
         Le titre d'un groupe porte une ancre (« Ateliers » → `#ateliers`), pour y lier directement.
         Son `layout` choisit la forme : `list` (par défaut), `cards` (des cartes avec le domaine du lien)
         ou `repos` (une ligne par dépôt GitHub, avec sa commande `git clone` à copier). Dans `cards` et `repos`,
-        un élément peut avoir une `icon`, une image de `static/icons/` ; sans elle, son initiale la remplace."""
+        un élément peut avoir une `icon`, une image de `static/icons/` ; sans elle, son initiale la remplace,
+        dans la `color` de l'élément s'il en a une (une couleur CSS, `#00d1b2`)."""
         groups = []
         copy = False
         for group in page["groups"]:
@@ -328,7 +329,7 @@ class Site:
                     items.append(f"<li>{label}{f'<span>{rich(item["note"])}</span>' if item.get('note') else ''}</li>")
                     continue
                 # Une icône de static/icons/, ou à défaut l'initiale du libellé.
-                icon = f'<img src="/icons/{esc(item["icon"])}" width="40" height="40" alt="">' if item.get("icon") else f'<span class="initial" aria-hidden="true">{esc(item["label"][0])}</span>'
+                icon = f'<img src="/icons/{esc(item["icon"])}" width="40" height="40" alt="">' if item.get("icon") else f'<span class="initial" aria-hidden="true"{f' style="color: {esc(item["color"])}"' if item.get("color") else ""}>{esc(item["label"][0])}</span>'
                 if layout == "cards":
                     host = urlparse(item["url"]).netloc.removeprefix("www.")
                     facts = f"{esc(host)}{f' · {rich(item["note"])}' if item.get('note') else ''}"
