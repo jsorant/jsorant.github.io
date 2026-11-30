@@ -309,7 +309,8 @@ class Site:
 
         Le titre d'un groupe porte une ancre (« Ateliers » → `#ateliers`), pour y lier directement.
         Son `layout` choisit la forme : `list` (par défaut), `cards` (des cartes avec le domaine du lien)
-        ou `repos` (une ligne par dépôt GitHub, avec sa commande `git clone` à copier). Dans `cards` et `repos`,
+        ou `repos` (une ligne par dépôt GitHub, avec sa commande `git clone` à copier, et la `version` du langage
+        en badge à côté du titre). Dans `cards` et `repos`,
         un élément peut avoir une `icon`, une image de `static/icons/` ; sans elle, son initiale la remplace,
         dans la `color` de l'élément s'il en a une (une couleur CSS, `#00d1b2`)."""
         groups = []
@@ -340,8 +341,9 @@ class Site:
                     copy = True
                     clone = f"git clone {item['url'].rstrip('/')}.git"
                     note = f"<p>{rich(item['note'])}</p>" if item.get("note") else ""
+                    version = f' <span class="version">{esc(item["version"])}</span>' if item.get("version") else ""
                     github = f'<a class="github" href="{esc(item["url"])}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="{ICONS["github"]}"/></svg>Voir sur GitHub</a>'
-                    items.append(f'<li>{icon}<div class="repo"><h3>{esc(item["label"])}</h3>{note}{github}<div class="clone"><code>{esc(clone)}</code><button type="button" class="copy" data-copy="{esc(clone)}" hidden>Copier</button></div></div></li>')
+                    items.append(f'<li>{icon}<div class="repo"><h3>{esc(item["label"])}{version}</h3>{note}{github}<div class="clone"><code>{esc(clone)}</code><button type="button" class="copy" data-copy="{esc(clone)}" hidden>Copier</button></div></div></li>')
             heading = f'<h2 id="{slug(group["title"])}">{esc(group["title"])}</h2>' if group.get("title") else ""
             kind = {"list": "links", "cards": "link-cards", "repos": "repos"}[layout]
             groups.append(f'<section>{heading}<ul class="{kind}">{"".join(items)}</ul></section>')
