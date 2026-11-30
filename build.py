@@ -21,7 +21,7 @@ import re
 import shutil
 import sys
 import unicodedata
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 THEMES = [
@@ -307,22 +307,51 @@ class Site:
     def list_page(self, name, page):
         """Une section de listes : `groups` → `items` (`label`, et au choix `url`, `note`, où `[libellé](https://…)` fait un lien).
 
-        Le titre d'un groupe porte une ancre (« Ateliers » → `#ateliers`), pour y lier directement."""
+        Le titre d'un groupe porte une ancre (« Ateliers » → `#ateliers`), pour y lier directement.
+        Son `layout` choisit la forme : `list` (par défaut), `cards` (des cartes avec le domaine du lien)
+        ou `repos` (une ligne par dépôt GitHub, avec sa commande `git clone` à copier). Dans `cards` et `repos`,
+        un élément peut avoir une `icon`, une image de `static/icons/` ; sans elle, son initiale la remplace."""
         groups = []
+        copy = False
         for group in page["groups"]:
+            layout = group.get("layout", "list")
+            if layout not in ("list", "cards", "repos"):
+                sys.exit(f"{name}.json, groupe « {group.get('title', '')} » : `layout` inconnu ({layout}). Attendu : list, cards ou repos.")
             items = []
             for item in group["items"]:
-                label = f'<a href="{esc(item["url"])}">{esc(item["label"])}</a>' if item.get("url") else esc(item["label"])
-                items.append(f"<li>{label}{f'<span>{rich(item["note"])}</span>' if item.get('note') else ''}</li>")
+                if item.get("icon") and not os.path.exists(f"{HERE}/static/icons/{item['icon']}"):
+                    sys.exit(f"{name}.json, « {item['label']} » : icône static/icons/{item['icon']} introuvable.")
+                if layout != "list" and not item.get("url"):
+                    sys.exit(f"{name}.json, « {item['label']} » : une `url` est obligatoire dans un groupe `{layout}`.")
+                if layout == "list":
+                    label = f'<a href="{esc(item["url"])}">{esc(item["label"])}</a>' if item.get("url") else esc(item["label"])
+                    items.append(f"<li>{label}{f'<span>{rich(item["note"])}</span>' if item.get('note') else ''}</li>")
+                    continue
+                # Une icône de static/icons/, ou à défaut l'initiale du libellé.
+                icon = f'<img src="/icons/{esc(item["icon"])}" width="40" height="40" alt="">' if item.get("icon") else f'<span class="initial" aria-hidden="true">{esc(item["label"][0])}</span>'
+                if layout == "cards":
+                    host = urlparse(item["url"]).netloc.removeprefix("www.")
+                    facts = f"{esc(host)}{f' · {rich(item["note"])}' if item.get('note') else ''}"
+                    items.append(f'<li>{icon}<div><h3><a href="{esc(item["url"])}">{esc(item["label"])}</a></h3><p>{facts}</p></div></li>')
+                else:
+                    if not item["url"].startswith("https://github.com/"):
+                        sys.exit(f"{name}.json, « {item['label']} » : un groupe `repos` attend une adresse https://github.com/….")
+                    copy = True
+                    clone = f"git clone {item['url'].rstrip('/')}.git"
+                    note = f"<p>{rich(item['note'])}</p>" if item.get("note") else ""
+                    github = f'<a class="github" href="{esc(item["url"])}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="{ICONS["github"]}"/></svg>Voir sur GitHub</a>'
+                    items.append(f'<li>{icon}<div class="repo"><h3>{esc(item["label"])}</h3>{note}{github}<div class="clone"><code>{esc(clone)}</code><button type="button" class="copy" data-copy="{esc(clone)}" hidden>Copier</button></div></div></li>')
             heading = f'<h2 id="{slug(group["title"])}">{esc(group["title"])}</h2>' if group.get("title") else ""
-            groups.append(f'<section>{heading}<ul class="links">{"".join(items)}</ul></section>')
+            kind = {"list": "links", "cards": "link-cards", "repos": "repos"}[layout]
+            groups.append(f'<section>{heading}<ul class="{kind}">{"".join(items)}</ul></section>')
         body = f"""<header>
 <h1>{esc(page['title'])}</h1>
 <p>{esc(page['intro'])}</p>
 </header>
 <main>
 {chr(10).join(groups)}
-</main>"""
+</main>{'''
+<script src="/copy.js" defer></script>''' if copy else ""}"""
         self.write(f"/{name}/", "fr", page["title"], page["intro"], body)
 
     def resources_page(self, name, page):
