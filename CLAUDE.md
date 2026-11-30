@@ -62,6 +62,8 @@ Créer `pages/<nom>.json`. `<nom>` fait l'adresse (`/<nom>/`) : en minuscules, s
 
 Le `title` d'un groupe, ainsi que l'`url` et la `note` d'un élément, sont facultatifs. Le titre d'un groupe donne une ancre pour y lier directement (« Ateliers » → `/interventions/#ateliers`) : renommer un groupe change son ancre. Dans une `note`, `[libellé](https://…)` fait un lien (par exemple vers la vidéo d'un talk). `title` et `intro` de la section sont obligatoires : l'intro sert aussi de description à l'accueil et dans les aperçus de partage.
 
+Un groupe peut changer de forme avec `"layout"` : `"list"` (par défaut, une liste à puces), `"cards"` (des cartes cliquables, avec le domaine du lien en sous-titre, comme les catalogues de `/katas/`) ou `"repos"` (une ligne par dépôt GitHub, avec un lien « Voir sur GitHub » et sa commande `git clone` à copier grâce à `static/copy.js`, comme les boilerplates). Dans ces deux formes, chaque élément doit avoir une `url` (une adresse `https://github.com/…` pour `repos`) et peut avoir une `icon`, une image de `static/icons/`. Sans icône, l'initiale du libellé la remplace. Les icônes de langage viennent de [Devicon](https://devicon.dev/) (licence MIT).
+
 Ne pas inventer de contenu : les éléments viennent de l'utilisateur ou d'une source qu'il désigne. Une bonne part existe déjà dans le README du profil, [`jsorant/jsorant`](https://github.com/jsorant/jsorant) (talks, ateliers, katas, `Readings/`, `Videos/`).
 
 ### Ajouter une ressource
