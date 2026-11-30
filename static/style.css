@@ -139,7 +139,7 @@ section {
 
 .hero img {
   flex: none;
-  width: 130px;
+  width: 180px;
   height: auto;
   background: white;
   border: 3px solid var(--ink);
@@ -183,7 +183,7 @@ mark {
 
 .sections {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   margin: 36px 0 0;
   padding: 0;
@@ -215,8 +215,26 @@ mark {
 }
 
 .sections span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   color: var(--muted);
   font-size: 16px;
+}
+
+/* Quatre tuiles sur une ligne, deux sur tablette, une sur téléphone : jamais de tuile seule sur sa ligne. */
+@media (max-width: 860px) {
+  .sections {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .sections {
+    grid-template-columns: 1fr;
+  }
 }
 
 .community p,
@@ -856,7 +874,7 @@ footer p {
   }
 
   .hero img {
-    width: 90px;
+    width: 110px;
   }
 
   .bubble::before {
