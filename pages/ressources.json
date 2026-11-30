@@ -2,7 +2,7 @@
   "title": "Ressources",
   "intro": "Les livres, conférences et podcasts qui m'ont aidé à progresser.",
   "types": ["Livre", "Conférence", "Chaîne YouTube", "Podcast"],
-  "themes": ["Pour commencer", "Craft en général", "TDD", "Tests", "Refactoring", "Legacy", "DDD", "Architecture", "API REST", "Produit et organisation", "Sécurité", "Fun"],
+  "themes": ["Pour commencer", "Craft en général", "TDD", "Tests", "Refactoring", "Legacy", "DDD", "FP", "Architecture", "API REST", "Produit et organisation", "Sécurité", "Fun"],
   "resources": [
     {"label": "Software Craft", "author": "Cyrille Martraire, Arnaud Thiéfaine, Dorra Bartaguiz, Fabien Hiegel, Houssam Fakih", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "cover": "software-craft.webp", "favorite": true},
     {"label": "Clean Craftsmanship", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer", "Craft en général", "TDD"], "lang": "en", "cover": "clean-craftsmanship.webp"},
@@ -10,7 +10,7 @@
     {"label": "The Software Craftsman: Professionalism, Pragmatism, Pride", "author": "Sandro Mancuso", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "lang": "en", "cover": "the-software-craftsman.webp"},
     {"label": "Domain-Driven Design: Tackling Complexity in the Heart of Software", "author": "Eric Evans", "type": "Livre", "themes": ["DDD"], "lang": "en", "cover": "domain-driven-design.webp"},
     {"label": "Domain-Driven Design Distilled", "author": "Vaughn Vernon", "type": "Livre", "themes": ["Pour commencer", "DDD"], "lang": "en", "cover": "domain-driven-design-distilled.webp", "favorite": true},
-    {"label": "Domain Modeling Made Functional", "author": "Scott Wlaschin", "type": "Livre", "themes": ["DDD"], "lang": "en", "cover": "domain-modeling-made-functional.webp"},
+    {"label": "Domain Modeling Made Functional", "author": "Scott Wlaschin", "type": "Livre", "themes": ["DDD", "FP"], "lang": "en", "cover": "domain-modeling-made-functional.webp"},
     {"label": "Clean Architecture", "author": "Robert C. Martin", "type": "Livre", "themes": ["Architecture"], "lang": "en", "cover": "clean-architecture.webp", "favorite": true},
     {"label": "Clean Agile", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général"], "lang": "en", "cover": "clean-agile.webp"},
     {"label": "The Clean Coder", "author": "Robert C. Martin", "type": "Livre", "themes": ["Craft en général"], "lang": "en", "cover": "clean-coder.webp"},
