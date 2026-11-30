@@ -587,6 +587,32 @@ header.reader {
   transform: rotate(-6deg);
 }
 
+.talks .cover {
+  flex: none;
+  display: block;
+}
+
+.talks img.cover {
+  width: 120px;
+  height: 120px;
+  padding: 0;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--accent);
+  transform: rotate(-2deg);
+  transition: transform 0.15s;
+}
+
+.talks a.cover:hover img {
+  transform: rotate(0deg) scale(1.04);
+}
+
+@media (max-width: 560px) {
+  .talks img.cover {
+    width: 84px;
+    height: 84px;
+  }
+}
+
 .talks h3 {
   margin: 0;
   font-size: 20px;

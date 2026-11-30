@@ -310,7 +310,8 @@ class Site:
         Le titre d'un groupe porte une ancre (« Ateliers » → `#ateliers`), pour y lier directement.
         Son `layout` choisit la forme : `list` (par défaut), `cards` (des cartes avec le domaine du lien)
         `repos` (une ligne par dépôt GitHub, avec sa commande `git clone` à copier) ou `talks` (une fiche par talk
-        ou atelier, avec un bouton vers son `url` et un vers sa `video`). Dans `cards`, `repos` et `talks`,
+        ou atelier, avec un bouton vers son `url` et un vers sa `video`, et en vignette sa `cover`, une image carrée
+        de `static/covers/`). Dans `cards`, `repos` et `talks`,
         un élément peut avoir une `icon`, une image de `static/icons/` ; sans elle, son initiale la remplace,
         dans la `color` de l'élément s'il en a une (une couleur CSS, `#00d1b2`)."""
         groups = []
@@ -332,6 +333,14 @@ class Site:
                 # Une icône de static/icons/, ou à défaut l'initiale du libellé.
                 icon = f'<img src="/icons/{esc(item["icon"])}" width="40" height="40" alt="">' if item.get("icon") else f'<span class="initial" aria-hidden="true"{f' style="color: {esc(item["color"])}"' if item.get("color") else ""}>{esc(item["label"][0])}</span>'
                 if layout == "talks":
+                    if item.get("cover"):
+                        if not os.path.exists(f"{HERE}/static/covers/{item['cover']}"):
+                            sys.exit(f"{name}.json, « {item['label']} » : vignette static/covers/{item['cover']} introuvable.")
+                        # La vignette mène à la vidéo, sinon au dépôt ; les boutons restent le chemin au clavier.
+                        icon = f'<img class="cover" src="/covers/{esc(item["cover"])}" width="120" height="120" alt="" loading="lazy">'
+                        target = item.get("video") or item.get("url")
+                        if target:
+                            icon = f'<a class="cover" href="{esc(target)}" tabindex="-1" aria-hidden="true">{icon}</a>'
                     buttons = []
                     if item.get("url"):
                         github = item["url"].startswith("https://github.com/")
