@@ -502,6 +502,11 @@ header.reader {
   font-size: 15px;
 }
 
+.resources .alternate {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
