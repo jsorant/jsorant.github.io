@@ -52,6 +52,7 @@
     {"label": "Shodo Nantes Code Retreat", "type": "Site web", "themes": ["Code retreat"], "url": "https://shodo-nantes.github.io/code-retreat/", "cover": "shodo-code-retreat.webp"},
     {"label": "CodeRetreat.org", "type": "Site web", "themes": ["Code retreat"], "lang": "en", "url": "https://www.coderetreat.org/", "cover": "coderetreat.webp"},
     {"label": "Context Mapping", "type": "Site web", "themes": ["DDD"], "lang": "en", "url": "https://github.com/ddd-crew/context-mapping", "cover": "context-mapping.webp"},
-    {"label": "Event Storming", "type": "Site web", "themes": ["DDD"], "lang": "en", "url": "https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet", "cover": "eventstorming.webp"}
+    {"label": "Event Storming", "type": "Site web", "themes": ["DDD"], "lang": "en", "url": "https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet", "cover": "eventstorming.webp"},
+    {"label": "OWASP Top 10", "type": "Site web", "themes": ["Sécurité"], "lang": "en", "url": "https://owasp.org/Top10/", "cover": "owasp-top-10.webp"}
   ]
 }
