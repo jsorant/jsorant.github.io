@@ -1,8 +1,8 @@
 {
   "title": "Ressources",
   "intro": "Les livres, conférences et podcasts qui m'ont aidé à progresser.",
-  "types": ["Livre", "Conférence", "Chaîne YouTube", "Podcast"],
-  "themes": ["Pour commencer", "Craft en général", "TDD", "BDD/ATDD", "Tests", "Refactoring", "Legacy", "DDD", "FP", "Architecture", "API REST", "Produit et organisation", "Sécurité", "Fun"],
+  "types": ["Livre", "Conférence", "Chaîne YouTube", "Podcast", "Site web"],
+  "themes": ["Pour commencer", "Craft en général", "TDD", "BDD/ATDD", "Tests", "Refactoring", "Design patterns", "Legacy", "DDD", "FP", "Architecture", "API REST", "Produit et organisation", "Sécurité", "Fun"],
   "resources": [
     {"label": "Software Craft", "author": "Cyrille Martraire, Arnaud Thiéfaine, Dorra Bartaguiz, Fabien Hiegel, Houssam Fakih", "type": "Livre", "themes": ["Pour commencer", "Craft en général"], "cover": "software-craft.webp", "favorite": true},
     {"label": "Clean Craftsmanship", "author": "Robert C. Martin", "type": "Livre", "themes": ["Pour commencer", "Craft en général", "TDD"], "lang": "en", "cover": "clean-craftsmanship.webp"},
@@ -47,6 +47,7 @@
     {"label": "Software Crafters Lyon", "type": "Chaîne YouTube", "themes": ["Craft en général"], "url": "https://www.youtube.com/@softwarecrafterslyon9383", "cover": "software-crafters-lyon.webp"},
 
     {"label": "PunkinDev", "type": "Podcast", "themes": ["Craft en général"], "url": "https://podcast.ausha.co/punkindev", "cover": "punkindev.webp"},
-    {"label": "Artisan Développeur", "type": "Podcast", "themes": ["Craft en général"], "url": "https://artisandeveloppeur.fr/podcast/", "cover": "artisan.webp"}
+    {"label": "Artisan Développeur", "type": "Podcast", "themes": ["Craft en général"], "url": "https://artisandeveloppeur.fr/podcast/", "cover": "artisan.webp"},
+    {"label": "Refactoring.Guru", "type": "Site web", "themes": ["Refactoring", "Design patterns"], "lang": "en", "url": "https://refactoring.guru/", "cover": "refactoring-guru.webp"}
   ]
 }
