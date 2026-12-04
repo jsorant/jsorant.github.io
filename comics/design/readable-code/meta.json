@@ -1,0 +1,15 @@
+{
+  "editions": {
+    "fr": {
+      "title": "Du code qui se lit tout seul",
+      "pdf": "Du code qui se lit tout seul.pdf",
+      "pages": 15,
+      "width": 2400,
+      "height": 3000
+    }
+  },
+  "slug": "readable-code",
+  "theme": "Concevoir",
+  "series": "Craft en pratique",
+  "published": "décembre 2026"
+}
