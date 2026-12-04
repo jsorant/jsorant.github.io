@@ -26,7 +26,7 @@ from urllib.parse import quote, urlparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 THEMES = [
     {"name": "Découvrir", "dir": "discover", "color": "#C97A12", "question": "C'est quoi le craft ?"},
-    {"name": "Tester", "dir": "test", "color": "#4C9A2A", "question": "Comment je sais que ça marche ?"},
+    {"name": "Tester", "dir": "test", "color": "#4C9A2A", "question": "Comment je teste, et qu'est-ce que ça m'apporte au quotidien ?"},
     {"name": "Concevoir", "dir": "design", "color": "#2F6DB5", "question": "Comment j'écris du code qui dure ?"},
     {"name": "Livrer", "dir": "deliver", "color": "#6B4BA6", "question": "Comment je mets en prod et je dors tranquille ?"},
     {"name": "Progresser", "dir": "improve", "color": "#C2476B", "question": "Comment je m'améliore, seul et en équipe ?"},
