@@ -1,0 +1,15 @@
+{
+  "editions": {
+    "fr": {
+      "title": "L'Outside-in Diamond TDD",
+      "pdf": "L'Outside-in Diamond TDD.pdf",
+      "pages": 18,
+      "width": 2400,
+      "height": 3000
+    }
+  },
+  "slug": "outside-in-diamond-tdd",
+  "theme": "Tester",
+  "series": "Concepts craft",
+  "published": "décembre 2026"
+}
